@@ -1,0 +1,25 @@
+---
+title: "ESP32-S3 SD card board"
+order: 6
+fields: ["pc", "em"]
+year: "2026"
+status: "Done"
+context: "Personal"
+summary: "Custom SD card PCB with ESD protection, debugged from CRC errors to a stable 4-bit bus."
+specs: ["1-bit / SPI: 20 MHz", "4-bit: 10 MHz", "ESD on every line"]
+---
+
+## The problem
+
+4-bit SD_MMC mode threw CRC errors while 1-bit and SPI mode worked.
+
+## What I did
+
+- Proved the traces with continuity tests
+- Traced intermittent failures to filesystem corruption from a hot-unplug
+- Settled on 4-bit mode at a reduced clock as the stable configuration
+
+## What broke
+
+- CRC errors at 15 and 20 MHz on the 4-bit bus (lab log, Sep 2026).
+- Intermittent failures traced to filesystem corruption from a hot-unplug.

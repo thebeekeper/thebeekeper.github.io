@@ -1,0 +1,26 @@
+---
+title: "Driver Interface Node"
+order: 1
+fields: ["em", "pc"]
+year: "2026"
+status: "In progress"
+context: "Hyperion"
+summary: "STM32 CAN node for the driver: throttle, phone media buttons and a USB-C link to the telemetry app."
+specs: ["STM32", "CAN bus", "USB-C UART", "Qwiic pin order"]
+team: hyperion
+---
+
+## The problem
+
+The old throttle board only sent the pedal position. Drivers also needed buttons for the Android telemetry app, without breaking competition rules on power.
+
+## What I did
+
+- Moved phone buttons onto the MCU and sent them over USB-C UART, with the headset-button method kept as a backup
+- Made board power selectable: from the CAN side in competition, from USB only on the bench
+- Moved the horn to its own board so it stays outside the joulemeter path
+- Added an I²C GPIO expander for extra buttons
+
+## What broke
+
+<Placeholder>Add what failed and what you changed because of it.</Placeholder>

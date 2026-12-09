@@ -1,0 +1,102 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { FIELDS, url } from '../lib/site';
+import { dotFig } from '../lib/waves';
+interface Props { projects: CollectionEntry<'projects'>[] }
+const { projects } = Astro.props;
+---
+<p class="count cap" aria-live="polite"><b class="n">{projects.length}</b> of {projects.length} builds · <span class="f">all fields</span></p>
+<ol class="list">
+  {projects.map((p, i) => (
+    <li data-fields={p.data.fields.join(' ')}>
+      <a href={url(`/work/${p.id}/`)} data-i={i}>
+        <span class="no cap">{String(p.data.order).padStart(2, '0')}</span>
+        <span class="bands" title={p.data.fields.map(f => FIELDS[f].n).join(', ')}>{p.data.fields.map(f => <i style={`--c:var(--${f})`}></i>)}<span class="sr">{p.data.fields.map(f => FIELDS[f].n).join(', ')}</span></span>
+        <span class="t">{p.data.title}</span>
+        <span class="ctx">{p.data.context}</span>
+        <span class="y">{p.data.year}</span>
+        <span class={`st${p.data.status === 'In progress' ? ' live' : ''}`}>{p.data.status}</span>
+        <span class="mini" aria-hidden="true" set:html={dotFig(p.data.fields[0], 30, 9)} />
+      </a>
+    </li>
+  ))}
+</ol>
+<p class="empty" hidden>Nothing in this field yet. Pick another.</p>
+<div class="pv" aria-hidden="true">
+  {projects.map(p => (
+    <div class="card">
+      <div set:html={dotFig(p.data.fields[0], 44, 20)} />
+      <p class="cap">Fig. {p.data.order} · {FIELDS[p.data.fields[0]].sig}</p>
+    </div>
+  ))}
+</div>
+
+<style>
+  .count { margin: 20px 0 0 }
+  .list { list-style: none; margin: 16px 0 0; padding: 0; border-top: 1px solid var(--line) }
+  li[hidden] { display: none }
+  a { display: grid; grid-template-columns: 40px 40px minmax(0, 1fr) 130px 60px 110px; align-items: center; gap: 16px; padding: 22px 8px; border-bottom: 1px solid var(--line); text-decoration: none; transition: padding .3s var(--ease), color .2s }
+  .t { font-size: clamp(20px, 2.4vw, 30px); font-weight: 600; font-stretch: 108%; line-height: 1.15; letter-spacing: -.01em }
+  .ctx, .y { color: var(--mute); font-size: 15px }
+  .st { font: 12px var(--mono); color: var(--mute); justify-self: end; border: 1px solid var(--line); border-radius: 10px; padding: 2px 8px; white-space: nowrap }
+  .st.live { color: var(--ink); border-color: var(--ink) }
+  .mini { display: none }
+  @media (hover: hover) and (pointer: fine) {
+    .list:hover a { color: var(--mute) }
+    .list a:hover { color: var(--ink); padding-inline: 20px 8px }
+  }
+  @media (max-width: 760px) {
+    a { grid-template-columns: 1fr auto; grid-template-areas: 'mini mini' 't t' 'b st'; gap: 8px 12px; padding: 20px 0 }
+    .no, .ctx, .y { display: none }
+    .bands { grid-area: b }
+    .t { grid-area: t }
+    .st { grid-area: st }
+    .mini { display: block; grid-area: mini; border: 1px solid var(--line); max-width: 220px }
+  }
+  .empty { color: var(--mute); padding: 24px 0 }
+  .pv { position: fixed; left: 0; top: 0; z-index: 15; width: 300px; pointer-events: none; opacity: 0; transform: scale(.9); transition: opacity .2s, scale .2s; will-change: translate }
+  .pv.on { opacity: 1; transform: none }
+  .card { display: none; background: var(--surface); border: 1px solid var(--line); padding: 12px; box-shadow: 0 20px 40px rgb(0 0 0 / .25) }
+  .card.on { display: block }
+  .card .cap { margin: 10px 0 0; text-transform: none; letter-spacing: 0 }
+  @media not ((hover: hover) and (pointer: fine)) { .pv { display: none } }
+</style>
+
+<script>
+  import { FIELDS } from '../lib/site';
+  const items = [...document.querySelectorAll<HTMLLIElement>('.list li')];
+  const n = document.querySelector('.count .n')!, fl = document.querySelector('.count .f')!, empty = document.querySelector<HTMLElement>('.empty')!;
+  document.addEventListener('fieldchange', e => {
+    const k = (e as CustomEvent).detail as string;
+    let c = 0;
+    for (const li of items) { const show = k === 'all' || li.dataset.fields!.split(' ').includes(k); li.hidden = !show; c += +show; }
+    n.textContent = String(c); fl.textContent = k === 'all' ? 'all fields' : `in ${FIELDS[k as keyof typeof FIELDS].n}`;
+    empty.hidden = c > 0;
+  });
+
+  // Cursor-following preview (mouse and trackpad only).
+  const pv = document.querySelector<HTMLElement>('.pv')!, cards = [...pv.children] as HTMLElement[];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let x = 0, y = 0, tx = 0, ty = 0, raf = 0;
+    const step = () => {
+      x += (tx - x) * .18; y += (ty - y) * .18;
+      pv.style.translate = `${x}px ${y}px`;
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > .5 ? requestAnimationFrame(step) : 0;
+    };
+    const list = document.querySelector<HTMLElement>('.list')!;
+    list.addEventListener('pointermove', e => {
+      tx = e.clientX + 24; ty = e.clientY - 80;
+      if (tx + 310 > innerWidth) tx = e.clientX - 324;
+      if (reduced || !pv.classList.contains('on')) { x = tx; y = ty; pv.style.translate = `${x}px ${y}px`; }
+      else if (!raf) raf = requestAnimationFrame(step);
+    });
+    list.addEventListener('pointerover', e => {
+      const a = (e.target as Element).closest<HTMLElement>('a[data-i]');
+      if (!a) return;
+      cards.forEach((c, i) => c.classList.toggle('on', i === +a.dataset.i!));
+      pv.classList.add('on');
+    });
+    list.addEventListener('pointerleave', () => pv.classList.remove('on'));
+  }
+</script>

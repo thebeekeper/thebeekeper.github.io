@@ -1,0 +1,35 @@
+---
+import { LINKS, url } from '../lib/site';
+---
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <p class="cap">§ Contact</p>
+    <h2 class="big">Let's work<br />together</h2>
+    <p class="lede">Open to internships, research roles and hardware side projects. The fastest way to reach me is LinkedIn.</p>
+    <div class="acts">
+      <a class="pill pri" href={LINKS.linkedin} data-magnetic>LinkedIn <span aria-hidden="true">↗</span></a>
+      <a class="pill" href={LINKS.github} data-magnetic>GitHub <span aria-hidden="true">↗</span></a>
+      {LINKS.cv
+        ? <a class="pill" href={url(LINKS.cv)} data-magnetic>CV (PDF)</a>
+        : <span class="pill" aria-disabled="true" title="Placeholder: CV PDF not added yet">CV · PDF to add</span>}
+      {LINKS.email
+        ? <button class="pill copy" type="button" data-copy={LINKS.email} data-magnetic><span class="mono">{LINKS.email}</span><span class="state" aria-live="polite">Copy</span></button>
+        : <span class="pill" aria-disabled="true" title="Placeholder: set the email in src/lib/site.ts">Email · address to add</span>}
+    </div>
+    <div class="meta cap">
+      <span>Local time · Kuala Lumpur <b><time class="clock">--:--:--</time></b> GMT+8</span>
+      <span class="hint">Press <b>`</b> for the terminal</span>
+      <span>v1 · Dec 2026 · Archive <a href={url('/v0.1/')}>v0.1</a></span>
+    </div>
+  </div>
+</footer>
+<style>
+  .foot { border-top: 1px solid var(--line); padding-block: clamp(64px, 10vw, 128px) 32px }
+  .big { font-size: clamp(48px, 10vw, 136px); line-height: .92; font-weight: 800; font-stretch: 118%; letter-spacing: -.02em; margin-top: 16px }
+  .acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px }
+  .copy .state { font: 12px var(--mono); color: var(--faint); min-width: 7ch; text-align: right }
+  .copy.done .state { color: var(--rf) }
+  .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-top: clamp(64px, 10vw, 120px); padding-top: 20px; border-top: 1px solid var(--line) }
+  @media (pointer: coarse) { .hint { display: none } }
+  .clock { font-variant-numeric: tabular-nums }
+</style>

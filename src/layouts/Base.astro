@@ -1,0 +1,78 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/jetbrains-mono/wght.css';
+import '../styles/global.css';
+import { getCollection } from 'astro:content';
+import { LINKS, FIELDS, url } from '../lib/site';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Terminal from '../components/Terminal.astro';
+
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const termData = {
+  base: import.meta.env.BASE_URL.replace(/\/$/, ''),
+  links: LINKS,
+  fields: Object.fromEntries(Object.entries(FIELDS).map(([k, v]) => [k, v.n])),
+  projects: projects.map(p => ({ id: p.id, t: p.data.title, f: p.data.fields, s: p.data.status })),
+};
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
+  <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+  <script is:inline>
+    (function () {
+      var d = document.documentElement;
+      try {
+        var t = localStorage.getItem('theme'); if (t) d.dataset.theme = t;
+        // Intro: first visit only, never with reduced motion.
+        if (!localStorage.getItem('seen-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          d.classList.add('intro'); localStorage.setItem('seen-intro', '1');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="intro-ov" aria-hidden="true"><span>Hello</span><span>Hai</span></div>
+  <script is:inline>
+    (function () {
+      var d = document.documentElement; if (!d.classList.contains('intro')) return;
+      var end = function () { d.classList.remove('intro'); };
+      var ov = document.querySelector('.intro-ov');
+      ov.addEventListener('animationend', function (e) { if (e.target === ov) end(); });
+      addEventListener('keydown', end, { once: true }); addEventListener('pointerdown', end, { once: true });
+      setTimeout(end, 2000);
+    })();
+  </script>
+  <a class="skip" href="#main">Skip to content</a>
+  <Nav />
+  <main id="main"><slot /></main>
+  <Footer />
+  <Terminal />
+  <script type="application/json" id="term-data" set:html={JSON.stringify(termData)} />
+  <script>import '../scripts/ui';</script>
+</body>
+</html>
+
+<style is:global>
+  .intro-ov { display: none }
+  html.intro .intro-ov { display: grid; place-items: center; position: fixed; inset: 0; z-index: 100; background: #121417; color: #e8eaed; animation: lift .45s .85s var(--ease) forwards; border-radius: 0 0 50% 50% / 0 0 0 0 }
+  html.intro body { overflow: hidden }
+  .intro-ov span { grid-area: 1 / 1; font: 500 clamp(28px, 5vw, 44px) var(--sans); display: flex; align-items: center; gap: 14px; opacity: 0 }
+  .intro-ov span::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #ff5c6c }
+  .intro-ov span:nth-child(1) { animation: word .45s 0s both }
+  .intro-ov span:nth-child(2) { animation: word2 .45s .42s both }
+  .intro-ov span:nth-child(2)::before { background: #3ccf84 }
+  @keyframes word { 0% { opacity: 0; transform: translateY(8px) } 20%, 80% { opacity: 1; transform: none } 100% { opacity: 0 } }
+  @keyframes word2 { 0% { opacity: 0; transform: translateY(8px) } 25%, 100% { opacity: 1; transform: none } }
+  @keyframes lift { to { transform: translateY(-100%); border-radius: 0 0 50% 50% / 0 0 18% 18% } }
+</style>

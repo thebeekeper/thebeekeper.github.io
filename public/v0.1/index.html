@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anas Tamer — Builds</title>
+<meta name="claude:search" content="A personal engineering portfolio homepage. A large animated signal trace on plotter-style grid paper changes shape for each engineering field, and a grid of project cards can be filtered by field, each colour-coded like resistor bands. Cards open detailed project notes, one with an interactive field-oriented-control vector diagram.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, plain, a builder's notebook rather than a sales page.
+   IDEA: a chart-recorder strip plus a parts catalogue; every field gets a resistor colour band.
+   PICTURE: one live trace on grid paper that redraws itself as the signal of each field.
+   COLOUR and TYPE: white paper and graphite ink; resistor-code colours carry the fields. Archivo, wide for the name.
+   LAYOUT: name, field bands, full-width strip; then builds grid, teams, log, contact. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141619);--ink:light-dark(#17191c,#eceef0);--mute:light-dark(#5b616b,#9aa1ab);--grid:light-dark(#eceef2,#1f2328);--line:light-dark(#d5d8de,#2d3239);--soft:light-dark(#f6f7f9,#1a1d21);
+--pw:light-dark(#d1243a,#ff5c6c);--em:light-dark(#e2700c,#ff9a3d);--dg:light-dark(#c99a00,#f2c230);--rf:light-dark(#1f8f55,#3ccf84);--rb:light-dark(#1f5fd1,#5b93ff);--sw:light-dark(#7a3ec4,#ad7bff);--pc:light-dark(#7a4a23,#c98a55)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Archivo,system-ui,sans-serif;font-variation-settings:"wdth" 100;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0 0 6px;font-weight:800;font-variation-settings:"wdth" 112;text-wrap:balance}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);margin:0 0 24px;max-width:62ch}
+button{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--rb);outline-offset:2px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.mark{font-weight:800;font-variation-settings:"wdth" 120;text-decoration:none;display:flex;align-items:center;gap:10px}
+.res{display:inline-flex;gap:3px}.res i{width:4px;height:16px;border-radius:1px}
+nav ul{list-style:none;display:flex;gap:4px 20px;margin:0;padding:0;flex-wrap:wrap}nav ul a{text-decoration:none;color:var(--mute)}nav ul a:hover{color:var(--ink)}
+</style>
+<nav><div class="wrap">
+  <a class="mark" href="#top"><span class="res"><i style="background:var(--pw)"></i><i style="background:var(--em)"></i><i style="background:var(--rf)"></i><i style="background:var(--rb)"></i></span>Anas Tamer</a>
+  <ul><li><a href="#builds">Builds</a></li><li><a href="#teams">Teams</a></li><li><a href="#log">Lab log</a></li><li><a href="#contact">Contact</a></li></ul>
+</div></nav>
+
+<style>
+.hero{padding-bottom:0}
+.name{font-size:clamp(46px,9vw,112px);line-height:.95;margin:0;font-weight:850;font-variation-settings:"wdth" 125;letter-spacing:-.01em}
+.intro{font-size:clamp(18px,2vw,22px);max-width:40ch;margin:14px 0 22px;color:var(--mute)}
+.intro b{color:var(--ink);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;background:var(--bg);cursor:pointer}
+.chip i{width:12px;height:12px;border-radius:2px;background:var(--c,var(--ink))}
+.chip[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.strip{margin-top:28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg)}
+.fig{position:relative;height:clamp(220px,34vh,340px)}.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px max(5vw,16px);color:var(--mute);font-size:14px;max-width:1240px;margin:0 auto}
+.cap b{color:var(--ink);font-weight:600}
+.draft{font-size:13px;color:var(--mute);margin-top:18px}
+</style>
+<header id="top" class="band hero"><div class="wrap">
+  <h1 class="name">Anas Tamer</h1>
+  <p class="intro">Electrical engineering student at Monash University Malaysia. I build across <b>power, embedded, digital, RF and robotics</b>, mostly on student teams and at my own bench.</p>
+  <div class="chips" id="heroChips" role="group" aria-label="Show the signal for a field"></div>
+  <p class="draft">First draft. Wording and some details are placeholders for you to correct.</p>
+</div></header>
+<div class="strip">
+  <div class="fig"><canvas id="scope" aria-label="Animated signal trace for the selected engineering field" role="img"></canvas></div>
+  <div class="cap"><span id="sigName"><b>Every field</b>, one at a time</span><span>Pick a field to change the signal</span></div>
+</div>
+
+<style>
+.bar{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.count{color:var(--mute);margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px;margin-top:18px}
+.card{text-align:left;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0;cursor:pointer;display:flex;flex-direction:column;overflow:hidden;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--ink);transform:translateY(-2px)}
+.card svg{display:block;width:100%;height:84px;background:var(--soft);border-bottom:1px solid var(--line)}
+.card .in{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{margin:0;font-size:19px;line-height:1.2;font-weight:700;font-variation-settings:"wdth" 108}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.meta{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:8px;font-size:13.5px;color:var(--mute);flex-wrap:wrap}
+.st{padding:2px 8px;border-radius:10px;border:1px solid var(--line);white-space:nowrap}.st.live{border-color:var(--ink);color:var(--ink)}
+.empty{color:var(--mute);padding:24px 0}
+</style>
+<section id="builds" class="band"><div class="wrap">
+  <div class="bar"><div><h2>Builds</h2><p class="count" id="count"></p></div></div>
+  <div class="chips" id="filterChips" role="group" aria-label="Filter builds by field"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+#teams{background:var(--soft);border-block:1px solid var(--line)}
+.rows{display:grid;gap:0;margin-top:20px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px 32px;padding:20px 0;border-top:1px solid var(--line)}
+.row h3{margin:0;font-size:20px;font-weight:700;font-variation-settings:"wdth" 108}.row .when{color:var(--mute);font-size:14px}
+.row p{margin:0 0 6px}.row ul{margin:0;padding-left:18px;color:var(--mute)}
+.blank{color:var(--mute);font-style:italic}
+@media(max-width:700px){.row{grid-template-columns:1fr}}
+</style>
+<section id="teams" class="band"><div class="wrap">
+  <h2>Teams and research</h2>
+  <p class="lede">Where most of the work happens: with other people, on real deadlines.</p>
+  <div class="rows">
+    <div class="row"><div><h3>Hyperion Racing</h3><div class="when">Shell Eco-marathon, since Jan 2026</div></div><div><p>Leadership role on the electrical side, running sub-teams that build the car's boards and electronics. Competing at Shell Eco-marathon Europe in Poland.</p><ul><li>Driver Interface Node: the car's CAN driver-input board</li><li>Traction inverter research: FOC, current sensing, motor selection with sponsor maxon</li><li>Team-wide connector standard (Qwiic pin order) across every board</li></ul></div></div>
+    <div class="row"><div><h3>Autonomy and sensing team</h3><div class="when">Nov 2026</div></div><div><p>Gesture-driven rover with lidar obstacle avoidance on ROS 2, heading for a Jetson Orin-based sensor stack (ZED X, Ouster OS1) on the team vehicle.</p><ul><li>Lidar processing and ROS 2 structure</li><li>48 V to 12–19 V power for the ZED Box sensor stack</li></ul></div></div>
+    <div class="row"><div><h3>Research assistant</h3><div class="when">Add dates</div></div><div><p class="blank">Add your RA role here: lab or supervisor, the question you worked on, and one result.</p></div></div>
+    <div class="row"><div><h3>Engineering club</h3><div class="when">Workshops</div></div><div><p>Teaching hands-on skills to students who have never held an iron.</p><ul><li>Soldering and desoldering workshop (Dec 2026)</li><li>MECC 2026: line-following robot workshop for high-school students, including LiPo charging safety</li></ul></div></div>
+  </div>
+</div></section>
+
+<style>
+.log{width:100%;border-collapse:collapse;margin-top:20px}
+.log td{padding:14px 0;border-top:1px solid var(--line);vertical-align:top}
+.log td:first-child{width:9em;color:var(--mute);white-space:nowrap;padding-right:16px}
+.log .tag{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px;vertical-align:baseline}
+</style>
+<section id="log" class="band"><div class="wrap">
+  <h2>Lab log</h2>
+  <p class="lede">Short notes from the bench, newest first. Failures included.</p>
+  <table class="log"><tbody id="logRows"></tbody></table>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line)}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:22px;text-decoration:none;font-weight:600}
+.links a.pri{background:var(--ink);color:var(--bg)}
+.fine{color:var(--mute);font-size:14px;margin-top:28px}
+</style>
+<footer id="contact" class="band"><div class="wrap">
+  <h2>Work with me</h2>
+  <p class="lede">Open to internships, research roles and hardware side projects. The fastest way to reach me is LinkedIn.</p>
+  <div class="links"><a class="pri" href="https://www.linkedin.com/in/anas-tamer-006906342">LinkedIn</a><a href="https://github.com/thebeekeper">GitHub</a><a href="#contact">CV (add PDF)</a></div>
+  <p class="fine">Built by hand. Version 0.1, December 2026.</p>
+</div></footer>
+
+<style>
+dialog{border:1px solid var(--line);border-radius:8px;padding:0;max-width:min(760px,94vw);width:100%;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(0 0 0/.45)}
+.dh{padding:22px 24px 8px;display:flex;justify-content:space-between;gap:16px;align-items:start}
+.dh h3{margin:0;font-size:clamp(24px,3vw,32px);line-height:1.1;font-weight:800;font-variation-settings:"wdth" 112}
+.x{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:22px;background:none;cursor:pointer}
+.db{padding:4px 24px 26px}.db h4{margin:18px 0 6px;font-size:16px}
+.nums{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px}.nums span{border:1px solid var(--line);border-radius:4px;padding:6px 10px;font-size:14px;white-space:nowrap}
+.foc{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:16px;margin-top:10px}
+.foc svg{width:100%;aspect-ratio:1}.foc input{width:100%;min-height:44px}
+.rd{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:15px;font-variant-numeric:tabular-nums}.rd dt{color:var(--mute)}.rd dd{margin:0;text-align:right}
+@media(max-width:600px){.foc{grid-template-columns:1fr}}
+</style>
+<dialog id="dlg" aria-labelledby="dTitle"><div class="dh"><h3 id="dTitle"></h3><button class="x" id="close" aria-label="Close">✕</button></div><div class="db" id="dBody"></div></dialog>
+
+<script>
+{
+const F={
+ pw:{n:'Power',sig:'Three-phase motor currents'},
+ em:{n:'Embedded',sig:'A CAN frame on the bus'},
+ dg:{n:'Digital',sig:'Clock and data on a bus'},
+ rf:{n:'RF',sig:'A frequency sweep'},
+ rb:{n:'Robotics',sig:'A lidar range scan'},
+ pc:{n:'PCB',sig:'A TDR trace across impedance steps'},
+ sw:{n:'Software',sig:'A build loop'}};
+const probe=document.createElement('span');probe.style.display='none';document.body.appendChild(probe);
+const col=k=>{probe.style.color=`var(--${k})`;return getComputedStyle(probe).color};
+
+const P=[
+ {t:'Driver Interface Node',f:['em','pc'],y:'2026',s:'In progress',ctx:'Hyperion',d:'STM32 CAN node for the driver: throttle, phone media buttons and a USB-C link to the telemetry app.',
+  x:{p:'The old throttle board only sent the pedal position. Drivers also needed buttons for the Android telemetry app, without breaking competition rules on power.',did:['Moved phone buttons onto the MCU and sent them over USB-C UART, with the headset-button method kept as a backup','Made board power selectable: from the CAN side in competition, from USB only on the bench','Moved the horn to its own board so it stays outside the joulemeter path','Added an I²C GPIO expander for extra buttons'],n:['STM32','CAN bus','USB-C UART','Qwiic pin order']}},
+ {t:'Traction inverter research',f:['pw'],y:'2026',s:'Research',ctx:'Hyperion',d:'Why the car uses field-oriented control, how to sense current, and which motor to choose.',
+  x:{p:'The team is designing its own BLDC controller and needed a clear basis for the control method, the current-sensing scheme and the next motor.',did:['Compared FOC with six-step commutation and recommended FOC for torque control','Weighed inline Hall, inline shunt and low-side shunt current sensing against ST Motor Control Workbench support','Studied motor selection theory to justify a new motor from sponsor maxon, with a dyno-based loss model planned'],n:['58 V bus','420 W maxon EC-i 52','STM32G474','GaN power stage'],w:'foc'}},
+ {t:'x72 processor',f:['dg'],y:'2026',s:'Done',ctx:'ECE2072',d:'A small processor in Verilog on a DE10-Lite FPGA, built solo.',
+  x:{p:'Course project: design, simulate and run a simple processor on real hardware.',did:['Wrote the datapath and control unit in Verilog','Verified each task in simulation before running it on the DE10-Lite','Built it alone, without a partner'],n:['Verilog','DE10-Lite','Solo']}},
+ {t:'Gesture-controlled rover',f:['rb','sw'],y:'2026',s:'Demoed',ctx:'Team',d:'Tracked rover driven by hand gestures, stopping and steering around obstacles with an N10 lidar.',
+  x:{p:'An MVP to prove the team\'s sensor stack before it goes on the full vehicle.',did:['Worked on the lidar algorithm and ROS 2 structure with a teammate','Moved development from laptops toward onboard compute','Demoed obstacle stop and avoid live on 24 Nov 2026'],n:['ROS 2','LSLiDAR N10','Raspberry Pi 5']}},
+ {t:'PiBot fruit search',f:['rb','sw'],y:'2026',s:'Done',ctx:'ECE4078',d:'Autonomous robot that maps an arena and drives to target fruit.',
+  x:{p:'Find and reach target fruit autonomously on a real robot, where the simulator was not to be trusted.',did:['Tuned navigation on the real robot, not just in simulation','Added rerouting: after repeated failures on one path, block it and take a clearly different route'],n:['Python','Path planning','Real-robot tuning']}},
+ {t:'ESP32-S3 SD card board',f:['pc','em'],y:'2026',s:'Done',ctx:'Personal',d:'Custom SD card PCB with ESD protection, debugged from CRC errors to a stable 4-bit bus.',
+  x:{p:'4-bit SD_MMC mode threw CRC errors while 1-bit and SPI mode worked.',did:['Proved the traces with continuity tests','Traced intermittent failures to filesystem corruption from a hot-unplug','Settled on 4-bit mode at a reduced clock as the stable configuration'],n:['1-bit / SPI: 20 MHz','4-bit: 10 MHz','ESD on every line']}},
+ {t:'SUN-U supercapacitor display',f:['pw'],y:'2026',s:'In progress',ctx:'Personal',d:'An LED sign that runs from a string of supercapacitor coin cells instead of a supply.',
+  x:{p:'How long and how bright can a display run from stored charge alone?',did:['Started as an Altium PCB','Rebuilt on a breadboard showing "SUN-U", caps on crocodile clips'],n:['Supercaps','Breadboard','Altium']}},
+ {t:'RF bench with a NanoVNA',f:['rf'],y:'2026',s:'In progress',ctx:'Self-taught',d:'Learning RF outside the syllabus: measuring antennas and filters, working toward an amateur licence.',
+  x:{p:'My degree has no RF units, so I am teaching myself with my own equipment.',did:['Bought a NanoVNA-H and started measuring','Working toward a US FCC amateur radio licence'],n:['NanoVNA-H','S11 / S21','FCC licence (in progress)']}},
+ {t:'6S FPV quad',f:['pw','em'],y:'2026',s:'In progress',ctx:'Personal',d:'A 5-inch-class FPV drone built around an H743 flight controller and AM32 ESC.',
+  x:{p:'Build and tune my own quad from parts.',did:['Chose the FC/ESC stack and motors for 6S'],n:['MicoAir743 v2','AM32 55 A 4-in-1','2207 1855 KV']}},
+ {t:'3S test-robot battery pack',f:['pw'],y:'2026',s:'Done',ctx:'Hyperion',d:'18650 lithium-ion pack with balance leads for the autonomy test robot.',
+  x:{p:'The test robot needed its own safe, chargeable pack.',did:['Built a 3S pack from 18650 cells with balance leads'],n:['3S Li-ion','18650','Balance leads']}},
+ {t:'PhoneCam',f:['sw'],y:'2026',s:'Done',ctx:'Personal',d:'Uses an iPhone as an OBS webcam over the USB cable, replacing DroidCam.',
+  x:{p:'Wireless phone-webcam apps were laggy and limited.',did:['Built a wired pipeline from iPhone to OBS'],n:['iPhone 14','USB','OBS']}}
+];
+const LOG=[
+ ['Dec 2026','pc','Every Hyperion board now uses one JST pin order: GND, power, then signals.'],
+ ['24 Nov 2026','rb','Gesture rover demoed live. Lidar stop and avoid worked indoors.'],
+ ['Nov 2026','em','Pulled the horn off the Driver Interface Node so it stays outside the joulemeter.'],
+ ['Sep 2026','pc','SD board: 4-bit bus stable at 10 MHz after a reformat. CRC errors at 15 and 20 MHz.'],
+ ['Sep 2026','rf','Bought a NanoVNA-H. First sweeps.']];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* signal shapes: return array of y values in [-1,1] for x in [0,1] */
+const bits=[1,0,1,1,0,1,0,0,0,1,1,0,1,0,1,1,1,0,0,1,0,1,1,0,1,0,0,1,1,1,0,1,0,0,1,0,1,1,0,0];
+const W={
+ pw:(x,t)=>[0,1,2].map(k=>.75*Math.sin(2*Math.PI*(3*x-t*.6)-k*2*Math.PI/3)),
+ em:(x,t)=>{const i=Math.floor(x*40+t*5);return[bits[((i%40)+40)%40]?-.55:.55]},
+ dg:(x,t)=>[.45+.3*Math.sign(Math.sin(2*Math.PI*(x*24-t*3))),-.45+.3*(bits[((Math.floor(x*12-t*1.5)%40)+40)%40]?1:-1)],
+ rf:(x,t)=>{const p=(x+t*.08)%1;return[.85*Math.sin(2*Math.PI*(3*p+14*p*p))*(1-.85*Math.exp(-((p-.62)**2)/.002))]},
+ rb:(x,t)=>{const a=x*7+t*.7;return[.55*Math.sin(a)*.6+.35*Math.sign(Math.sin(a*2.3))*.6+.12*Math.sin(a*19)]},
+ pc:(x,t)=>{const s=[[.22,-.45,.25],[.5,-.2,.3],[.74,.1,.15]];let y=-.7;for(const[q,v,h]of s){if(x>q){const d=x-q;y=v+h*Math.exp(-d*40)*Math.cos(d*120-t*4)}}return[y]},
+ sw:(x,t)=>{const p=(x*5-t*.8)%1;return[((p+1)%1)*1.4-.7]}};
+const keys=Object.keys(F);
+
+let field='all',cycle=-1;
+const chip=(k,lab)=>`<button class="chip" data-k="${k}" aria-pressed="false"${k!=='all'?` style="--c:var(--${k})"`:''}><i></i>${esc(lab)}</button>`;
+const chipsHTML=chip('all','All fields')+keys.map(k=>chip(k,F[k].n)).join('');
+const hc=document.getElementById('heroChips'),fc=document.getElementById('filterChips');
+hc.innerHTML=chipsHTML;fc.innerHTML=chipsHTML;
+hc.querySelector('[data-k=all] i').style.background='conic-gradient(var(--pw) 0 25%,var(--em) 0 50%,var(--rf) 0 75%,var(--rb) 0)';
+fc.querySelector('[data-k=all] i').style.background=hc.querySelector('[data-k=all] i').style.background;
+
+function setField(k){
+ field=k;cycle=-1;
+ for(const b of document.querySelectorAll('.chip'))b.setAttribute('aria-pressed',b.dataset.k===k);
+ const sn=document.getElementById('sigName');
+ sn.innerHTML=k==='all'?'<b>Every field</b>, one at a time':`<b>${esc(F[k].sig)}</b>, ${esc(F[k].n.toLowerCase())}`;
+ renderGrid();if(still)drawScope(0);
+}
+for(const g of[hc,fc])g.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)setField(b.dataset.k)});
+
+function mini(k){
+ const pts=[],w=W[k];for(let i=0;i<=80;i++){const x=i/80;pts.push(w(x,0))}
+ const n=pts[0].length;let d='';
+ for(let j=0;j<n;j++)d+=`<path d="M${pts.map((p,i)=>`${(i*3).toFixed(1)},${(42-p[j]*30).toFixed(1)}`).join('L')}" fill="none" stroke="var(--${k})" stroke-width="2" opacity="${j?0.55:1}"/>`;
+ return `<svg viewBox="0 0 240 84" preserveAspectRatio="none" aria-hidden="true">${d}</svg>`;
+}
+function renderGrid(){
+ const list=P.filter(p=>field==='all'||p.f.includes(field));
+ document.getElementById('count').textContent=`${list.length} of ${P.length} builds${field==='all'?' across '+keys.length+' fields':' in '+F[field].n}`;
+ document.getElementById('grid').innerHTML=list.length?list.map(p=>`<button class="card" data-i="${P.indexOf(p)}">${mini(p.f[0])}<div class="in"><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="meta"><span class="res">${p.f.map(k=>`<i style="background:var(--${k})" title="${esc(F[k].n)}"></i>`).join('')}</span><span>${esc(p.ctx)}</span><span>${p.y}</span><span class="st${p.s==='In progress'?' live':''}">${esc(p.s)}</span></div></div></button>`).join(''):'<p class="empty">Nothing in this field yet. Pick another.</p>';
+}
+document.getElementById('grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openP(P[+c.dataset.i])});
+
+document.getElementById('logRows').innerHTML=LOG.map(([d,k,t])=>`<tr><td>${esc(d)}</td><td><span class="tag" style="background:var(--${k})"></span>${esc(t)}</td></tr>`).join('');
+
+/* project dialog */
+const dlg=document.getElementById('dlg');
+function openP(p){
+ document.getElementById('dTitle').textContent=p.t;
+ const x=p.x;
+ document.getElementById('dBody').innerHTML=`<p style="color:var(--mute);margin:0">${esc(p.ctx)}, ${p.y}, ${p.f.map(k=>esc(F[k].n)).join(', ')}</p><div class="nums">${x.n.map(v=>`<span>${esc(v)}</span>`).join('')}</div><h4>The problem</h4><p style="margin:0">${esc(x.p)}</p><h4>What I did</h4><ul>${x.did.map(v=>`<li>${esc(v)}</li>`).join('')}</ul>${x.w==='foc'?focHTML():''}<h4>Photos and files</h4><p class="blank">Add board renders or photos here.</p>`;
+ if(x.w==='foc')focInit();
+ dlg.showModal();
+}
+document.getElementById('close').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+function focHTML(){return `<h4>How FOC sees the motor</h4><div class="foc"><svg id="focSvg" viewBox="-130 -130 260 260" role="img" aria-label="Phase axes and the rotating current vector"></svg><div><label for="th">Rotor angle: <b id="thv">30°</b></label><input id="th" type="range" min="0" max="359" value="30"><dl class="rd"><dt>Phase currents a, b, c</dt><dd id="abc"></dd><dt>Clarke α, β</dt><dd id="ab"></dd><dt>Park d, q</dt><dd id="dq"></dd></dl><p style="font-size:14px;color:var(--mute);margin:10px 0 0">Three AC currents become two steady numbers. The controller holds d at zero and sets q for torque.</p></div></div>`}
+function focInit(){
+ const s=document.getElementById('focSvg'),r=document.getElementById('th');
+ const draw=()=>{
+  const th=+r.value*Math.PI/180,R=100,ph=['pw','em','dg'],lb=['a','b','c'];
+  const I=[0,1,2].map(k=>Math.cos(th+Math.PI/2-k*2*Math.PI/3));
+  let g=`<circle r="${R}" fill="none" stroke="var(--line)"/>`;
+  [0,1,2].forEach(k=>{const a=k*2*Math.PI/3,cx=Math.cos(a),cy=-Math.sin(a);
+   g+=`<line x1="0" y1="0" x2="${cx*R}" y2="${cy*R}" stroke="var(--line)" stroke-dasharray="3 4"/><line x1="0" y1="0" x2="${cx*R*I[k]}" y2="${cy*R*I[k]}" stroke="var(--${ph[k]})" stroke-width="5" stroke-linecap="round"/><text x="${cx*(R+16)}" y="${cy*(R+16)+5}" text-anchor="middle" font-size="14" fill="var(--mute)">${lb[k]}</text>`});
+  const al=I[0],be=(I[0]+2*I[1])/Math.sqrt(3);
+  g+=`<line x1="0" y1="0" x2="${al*R*.9}" y2="${-be*R*.9}" stroke="var(--ink)" stroke-width="3"/><circle cx="${al*R*.9}" cy="${-be*R*.9}" r="5" fill="var(--ink)"/>`;
+  g+=`<line x1="0" y1="0" x2="${Math.cos(th)*R}" y2="${-Math.sin(th)*R}" stroke="var(--rb)" stroke-width="2" stroke-dasharray="6 4"/>`;
+  s.innerHTML=g;
+  const d=al*Math.cos(th)+be*Math.sin(th),q=-al*Math.sin(th)+be*Math.cos(th),f=v=>(v>=0?' ':'−')+Math.abs(v).toFixed(2);
+  document.getElementById('thv').textContent=r.value+'°';
+  document.getElementById('abc').textContent=I.map(f).join('  ');
+  document.getElementById('ab').textContent=f(al)+'  '+f(be);
+  document.getElementById('dq').textContent=f(d)+'  '+f(q);
+ };
+ r.addEventListener('input',draw);draw();
+}
+
+/* the scope */
+const cv=document.getElementById('scope'),cx=cv.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let Wd=0,Hd=0;
+const ro=new ResizeObserver(()=>{const dpr=devicePixelRatio||1;Wd=cv.clientWidth;Hd=cv.clientHeight;cv.width=Wd*dpr;cv.height=Hd*dpr;cx.setTransform(dpr,0,0,dpr,0,0);if(still)drawScope(0)});
+ro.observe(cv);
+function drawScope(t){
+ if(!Wd)return;
+ cx.clearRect(0,0,Wd,Hd);
+ cx.strokeStyle=col('grid');cx.lineWidth=1;cx.beginPath();
+ for(let x=0;x<Wd;x+=32){cx.moveTo(x+.5,0);cx.lineTo(x+.5,Hd)}for(let y=Hd/2%32;y<Hd;y+=32){cx.moveTo(0,y+.5);cx.lineTo(Wd,y+.5)}cx.stroke();
+ cx.strokeStyle=col('line');cx.beginPath();cx.moveTo(0,Hd/2+.5);cx.lineTo(Wd,Hd/2+.5);cx.stroke();
+ let k=field;
+ if(k==='all'){const i=Math.floor(t/4)%keys.length;k=keys[i];if(i!==cycle){cycle=i;document.getElementById('sigName').innerHTML=`<b>${esc(F[k].sig)}</b>, ${esc(F[k].n.toLowerCase())}`}}
+ const w=W[k],c=col(k),amp=Hd*.38,N=Math.max(200,Math.floor(Wd/2));
+ const tr=[];for(let i=0;i<=N;i++){tr.push(w(i/N,t))}
+ for(let j=0;j<tr[0].length;j++){
+  cx.strokeStyle=c;cx.globalAlpha=j?0.55:1;cx.lineWidth=2.5;cx.lineJoin='round';cx.beginPath();
+  tr.forEach((p,i)=>{const X=i/N*Wd,Y=Hd/2-p[j]*amp;i?cx.lineTo(X,Y):cx.moveTo(X,Y)});cx.stroke();
+ }
+ cx.globalAlpha=1;const last=tr[N][0];cx.fillStyle=c;cx.beginPath();cx.arc(Wd-6,Hd/2-last*amp,5,0,7);cx.fill();
+}
+let t0=performance.now();
+function loop(now){drawScope((now-t0)/1000);requestAnimationFrame(loop)}
+setField('all');
+if(!still)requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

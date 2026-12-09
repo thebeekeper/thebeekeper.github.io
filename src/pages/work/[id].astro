@@ -1,0 +1,92 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Fig from '../../components/Fig.astro';
+import Foc from '../../components/Foc.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import { FIELDS, url } from '../../lib/site';
+import { dotFig } from '../../lib/waves';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((p, i) => ({ params: { id: p.id }, props: { p, prev: all[i - 1], next: all[i + 1] } }));
+}
+const { p, prev, next } = Astro.props;
+const { Content } = await render(p);
+const d = p.data;
+const first = d.fields[0];
+---
+<Base title={`${d.title} — Anas Tamer`} description={d.summary}>
+  <article class="wrap paper" style={`--accent:var(--${first})`}>
+    <a class="back cap" href={url('/#work')}>← All work</a>
+    <header>
+      <p class="cap kicker">Project {String(d.order).padStart(2, '0')} · {d.fields.map(f => FIELDS[f].n).join(' / ')} · {d.context} · {d.year} · {d.status}</p>
+      <h1>{d.title}</h1>
+      <p class="abstract"><span class="cap">Abstract</span> {d.summary}</p>
+      <div class="tools">
+        <span class="bands" aria-hidden="true">{d.fields.map(f => <i style={`--c:var(--${f})`}></i>)}</span>
+        <button class="pill copy" type="button" data-copy="location" data-label="Copy link"><span class="state" aria-live="polite">Copy link</span></button>
+      </div>
+    </header>
+
+    <div class="specs">
+      <p class="cap side">Key specs</p>
+      <ul>{d.specs.map(s => <li class="mono">{s}</li>)}</ul>
+    </div>
+
+    <div class="body">
+      <Fig caption={`${FIELDS[first].sig}: the signature of this project's main field. Illustration, not a measurement.`} right={FIELDS[first].n}>
+        <div class="sig" set:html={dotFig(first, 72, 14)} />
+      </Fig>
+      <Content components={{ Fig, Foc, Placeholder }} />
+      <h2>Photos and files</h2>
+      <Fig caption="Photos or renders of the build.">
+        <div class="pad">
+          <Placeholder>Add board photos or renders here.{d.team === 'hyperion' && ' Hyperion team boards: photos or renders only. Schematics and design files are not published.'}</Placeholder>
+        </div>
+      </Fig>
+    </div>
+
+    <nav class="pn" aria-label="More projects">
+      {prev ? <a href={url(`/work/${prev.id}/`)}><span class="cap">← Previous</span>{prev.data.title}</a> : <span />}
+      {next ? <a class="nx" href={url(`/work/${next.id}/`)}><span class="cap">Next →</span>{next.data.title}</a> : <span />}
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .paper { padding-block: clamp(32px, 5vw, 64px) 0; counter-reset: sec }
+  .back { display: inline-block; text-decoration: none; padding: 10px 0 }
+  .back:hover { color: var(--ink) }
+  header { margin-top: 24px; max-width: 900px }
+  .kicker { color: var(--mute) }
+  h1 { font-size: clamp(36px, 6vw, 76px); line-height: 1; font-weight: 800; font-stretch: 115%; letter-spacing: -.02em; margin: 14px 0 20px }
+  .abstract { font-size: clamp(18px, 2vw, 21px); color: var(--mute); max-width: 56ch; margin: 0 }
+  .abstract .cap { margin-right: 8px; color: var(--ink) }
+  .tools { display: flex; align-items: center; gap: 16px; margin-top: 24px }
+  .tools .bands i { height: 22px; width: 6px }
+  .copy { min-height: 40px; font: 13px var(--mono) }
+  .copy.done { border-color: var(--rf); color: var(--rf) }
+  .specs { display: grid; gap: 8px; margin-top: 40px; padding-block: 16px; border-block: 1px solid var(--line) }
+  .specs ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px }
+  .specs li { font-size: 14px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface) }
+  .body { max-width: 760px; padding-bottom: 40px }
+  .body :global(h2) { counter-increment: sec; font-size: 24px; font-weight: 700; font-stretch: 108%; margin: 48px 0 12px; display: flex; gap: 14px; align-items: baseline }
+  .body :global(h2)::before { content: '§' counter(sec); font: 500 13px var(--mono); color: var(--accent); min-width: 2.5em }
+  .body :global(p), .body :global(li) { font-size: 17.5px }
+  .body :global(ul) { padding-left: 20px }
+  .body :global(li) { margin: 6px 0 }
+  .body :global(li::marker) { color: var(--accent) }
+  .sig { padding: 18px 16px 12px }
+  .pad { padding: 18px 16px }
+  @media (min-width: 1000px) {
+    .specs { grid-template-columns: 160px 1fr; align-items: center }
+    .body { margin-left: 184px }
+    .body :global(h2) { margin-left: -184px; display: grid; grid-template-columns: 160px 1fr; gap: 24px }
+  }
+  .pn { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; border-top: 1px solid var(--line); padding-block: 24px }
+  .pn a { display: grid; gap: 4px; text-decoration: none; font-size: 18px; font-weight: 600; padding: 8px 0 }
+  .pn .nx { text-align: right; justify-items: end }
+  @media (max-width: 600px) { .pn a { font-size: 16px } }
+  .pn a:hover .cap { color: var(--accent) }
+</style>

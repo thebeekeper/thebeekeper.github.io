@@ -1,0 +1,20 @@
+---
+// Numbered figure. Numbers come from a CSS counter on the page, so they stay in order.
+interface Props { caption: string; right?: string }
+const { caption, right } = Astro.props;
+---
+<figure class="fig num">
+  <div class="frame">
+    <span class="tag" aria-hidden="true"></span>
+    {right && <span class="tag r">{right}</span>}
+    <slot />
+  </div>
+  <figcaption class="cap"><span class="n"></span>{caption}</figcaption>
+</figure>
+<style>
+  :global(main) { counter-reset: fig }
+  .num { counter-increment: fig; margin-block: 28px }
+  .num > .frame > .tag:not(.r)::before { content: 'Fig. ' counter(fig) }
+  .n::before { content: 'Fig. ' counter(fig) ' \2014  ' ; color: var(--ink) }
+  figcaption { text-transform: none; letter-spacing: 0; font-size: 13px; line-height: 1.5 }
+</style>

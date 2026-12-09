@@ -1,0 +1,40 @@
+---
+import { url } from '../lib/site';
+const here = Astro.url.pathname;
+const links = [['Work', '/#work'], ['Teams', '/#teams'], ['Log', '/#log'], ['Craft', '/craft/']];
+---
+<header class="nav">
+  <div class="wrap row">
+    <a class="mark" href={url('/')} aria-label="Anas Tamer, home">
+      <span class="bands" aria-hidden="true"><i style="--c:var(--pw)"></i><i style="--c:var(--em)"></i><i style="--c:var(--rf)"></i><i style="--c:var(--rb)"></i></span>
+      <span>Anas Tamer</span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        {links.map(([t, h]) => <li class={h.startsWith('/#') ? 'sec-link' : ''}><a href={url(h)} aria-current={h === here ? 'page' : undefined}>{t}</a></li>)}
+      </ul>
+    </nav>
+    <div class="tools">
+      <button class="tbtn term-open" type="button" aria-keyshortcuts="` Control+K Meta+K" data-magnetic>
+        <span class="mono" aria-hidden="true">&gt;_</span><span class="sr">Open terminal</span><kbd class="mono" aria-hidden="true">`</kbd>
+      </button>
+      <button class="tbtn theme-toggle" type="button" aria-label="Switch colour theme">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<style>
+  .nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line) }
+  .row { display: flex; align-items: center; gap: 12px 24px; min-height: 60px }
+  .mark { display: flex; align-items: center; gap: 10px; font-weight: 800; font-stretch: 120%; text-decoration: none; white-space: nowrap }
+  nav { margin-left: auto }
+  ul { list-style: none; display: flex; gap: 4px 22px; margin: 0; padding: 0 }
+  ul a { text-decoration: none; color: var(--mute); font-size: 15px; padding: 10px 0 }
+  ul a:hover, ul a[aria-current] { color: var(--ink) }
+  .tools { display: flex; gap: 8px }
+  .tbtn { display: inline-flex; align-items: center; gap: 8px; min-width: 44px; min-height: 40px; justify-content: center; padding: 0 12px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); cursor: pointer; font-size: 13px }
+  .tbtn:hover { border-color: var(--ink) }
+  kbd { font-size: 11px; color: var(--faint); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; line-height: 16px }
+  @media (max-width: 640px) { .sec-link { display: none } kbd { display: none } .row { gap: 12px } }
+</style>

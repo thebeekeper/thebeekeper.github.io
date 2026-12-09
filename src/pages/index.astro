@@ -1,0 +1,86 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Chips from '../components/Chips.astro';
+import Scope from '../components/Scope.astro';
+import WorkList from '../components/WorkList.astro';
+import { TEAMS, LOG, FIELDS, FIELD_KEYS } from '../lib/site';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const counts: Record<string, number> = { all: projects.length };
+for (const k of FIELD_KEYS) counts[k] = projects.filter(p => p.data.fields.includes(k)).length;
+---
+<Base title="Anas Tamer — Electrical engineering builds" description="Anas Tamer, electrical engineering student at Monash University Malaysia. Projects and student-team work across power, embedded, digital, RF, robotics, PCB and software.">
+  <section class="hero">
+    <div class="wrap">
+      <p class="cap">§0 · Kuala Lumpur · Monash University Malaysia</p>
+      <h1 class="name">Anas Tamer</h1>
+      <p class="intro">Electrical engineering student at Monash University Malaysia. I build across <b>power, embedded, digital, RF and robotics</b>, mostly on student teams and at my own bench.</p>
+      <Chips label="Pick a field: changes the signal and filters the work" />
+    </div>
+    <div class="scope-wrap"><Scope /></div>
+  </section>
+
+  <section id="work" class="sec">
+    <div class="wrap">
+      <div class="shead"><p class="cap">§1 Work</p><div><h2 class="h2">Builds</h2>
+        <p class="lede">Projects from courses, teams and my own bench. Each row carries its field bands.</p></div></div>
+      <Chips label="Filter builds by field" counts={counts} />
+      <WorkList projects={projects} />
+    </div>
+  </section>
+
+  <section id="teams" class="sec alt">
+    <div class="wrap">
+      <div class="shead"><p class="cap">§2 Teams</p><div><h2 class="h2">Teams and research</h2>
+        <p class="lede">Where most of the work happens: with other people, on real deadlines.</p></div></div>
+      <div class="rows">
+        {TEAMS.map(t => (
+          <div class="row">
+            <div><h3>{t.name}</h3><p class="cap when">{t.when}</p></div>
+            <div>
+              {t.placeholder ? <div class="ph">{t.text}</div> : <p>{t.text}</p>}
+              {t.items.length > 0 && <ul>{t.items.map(i => <li>{i}</li>)}</ul>}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="log" class="sec">
+    <div class="wrap">
+      <div class="shead"><p class="cap">§3 Log</p><div><h2 class="h2">Lab log</h2>
+        <p class="lede">Short notes from the bench, newest first. Failures included.</p></div></div>
+      <ol class="log">
+        {LOG.map(([d, k, t]) => (
+          <li><span class="cap">{d}</span><span class="bands" title={FIELDS[k].n}><i style={`--c:var(--${k})`}></i><span class="sr">{FIELDS[k].n}</span></span><span>{t}</span></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-top: clamp(40px, 7vw, 96px) }
+  .name { font-size: clamp(52px, 11vw, 148px); line-height: .9; font-weight: 850; font-stretch: 125%; letter-spacing: -.025em; margin: 18px 0 0; overflow-wrap: anywhere }
+  .intro { font-size: clamp(18px, 2vw, 22px); max-width: 44ch; color: var(--mute); margin: 22px 0 28px }
+  .intro b { color: var(--ink); font-weight: 600 }
+  .scope-wrap { margin-top: clamp(40px, 5vw, 64px) }
+  .scope-wrap :global(figcaption) { padding-inline: var(--pad); max-width: 1280px; margin-inline: auto }
+  .alt { background: var(--surface); border-block: 1px solid var(--line) }
+  .rows { border-top: 1px solid var(--line) }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 8px 40px; padding: 28px 0; border-bottom: 1px solid var(--line) }
+  .row h3 { font-size: 22px; font-weight: 700; font-stretch: 108% }
+  .when { margin: 6px 0 0 }
+  .row p { margin: 0 0 8px }
+  .row ul { margin: 0; padding-left: 18px; color: var(--mute) }
+  .log { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line) }
+  .log li { display: grid; grid-template-columns: 120px 16px 1fr; gap: 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line) }
+  @media (min-width: 1000px) { .rows, .log, #work :global(.chips), #work :global(.count), #work :global(.list) { margin-left: 184px } }
+  @media (max-width: 700px) {
+    .row { grid-template-columns: 1fr }
+    .log li { grid-template-columns: 16px 1fr; gap: 4px 12px }
+    .log li .cap { grid-column: 1 / -1 }
+  }
+</style>

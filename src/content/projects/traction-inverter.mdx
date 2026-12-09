@@ -1,0 +1,31 @@
+---
+title: "Traction inverter research"
+order: 2
+fields: ["pw"]
+year: "2026"
+status: "Research"
+context: "Hyperion"
+summary: "Why the car uses field-oriented control, how to sense current, and which motor to choose."
+specs: ["58 V bus", "420 W maxon EC-i 52", "STM32G474", "GaN power stage"]
+team: hyperion
+---
+
+## The problem
+
+The team is designing its own BLDC controller and needed a clear basis for the control method, the current-sensing scheme and the next motor.
+
+## What I did
+
+- Compared FOC with six-step commutation and recommended FOC for torque control
+- Weighed inline Hall, inline shunt and low-side shunt current sensing against ST Motor Control Workbench support
+- Studied motor selection theory to justify a new motor from sponsor maxon, with a dyno-based loss model planned
+
+## What broke
+
+<Placeholder>Add what failed and what you changed because of it.</Placeholder>
+
+## How FOC sees the motor
+
+<Fig caption="Three AC currents become two steady numbers. The controller holds d at zero and sets q for torque.">
+  <Foc />
+</Fig>

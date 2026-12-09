@@ -1,0 +1,18 @@
+---
+interface Props { height?: string }
+const { height = 'clamp(200px, 32vh, 340px)' } = Astro.props;
+---
+<figure class="fig scope" data-scope>
+  <div class="frame">
+    <span class="tag ch">CH1 · Power</span>
+    <span class="tag r">Illustration, not a measurement</span>
+    <canvas role="img" aria-label="Dot-matrix trace: Three-phase motor currents" style={`height:${height}`}></canvas>
+  </div>
+  <figcaption class="cap"><b>Fig. 1</b> — One signal, many domains · <span class="sig">Three-phase motor currents, power</span></figcaption>
+</figure>
+<style>
+  canvas { width: 100%; display: block }
+  .frame { border-inline: 0 }
+  figcaption { margin-top: 12px }
+</style>
+<script>import '../scripts/scope';</script>
