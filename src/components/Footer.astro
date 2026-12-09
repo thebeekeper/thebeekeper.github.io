@@ -1,35 +1,47 @@
 ---
 import { LINKS, url } from '../lib/site';
+const short = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '');
 ---
 <footer class="foot" id="contact">
   <div class="wrap">
-    <p class="cap">§ Contact</p>
-    <h2 class="big">Let's work<br />together</h2>
+    <h2 class="big"><span class="no">7</span>Let's Work Together</h2>
     <p class="lede">Open to internships, research roles and hardware side projects. The fastest way to reach me is LinkedIn.</p>
-    <div class="acts">
-      <a class="pill pri" href={LINKS.linkedin} data-magnetic>LinkedIn <span aria-hidden="true">↗</span></a>
-      <a class="pill" href={LINKS.github} data-magnetic>GitHub <span aria-hidden="true">↗</span></a>
-      {LINKS.cv
-        ? <a class="pill" href={url(LINKS.cv)} data-magnetic>CV (PDF)</a>
-        : <span class="pill" aria-disabled="true" title="Placeholder: CV PDF not added yet">CV · PDF to add</span>}
-      {LINKS.email
-        ? <button class="pill copy" type="button" data-copy={LINKS.email} data-magnetic><span class="mono">{LINKS.email}</span><span class="state" aria-live="polite">Copy</span></button>
-        : <span class="pill" aria-disabled="true" title="Placeholder: set the email in src/lib/site.ts">Email · address to add</span>}
-    </div>
-    <div class="meta cap">
-      <span>Local time · Kuala Lumpur <b><time class="clock">--:--:--</time></b> GMT+8</span>
-      <span class="hint">Press <b>`</b> for the terminal</span>
-      <span>v1 · Dec 2026 · Archive <a href={url('/v0.1/')}>v0.1</a></span>
-    </div>
+    <table class="tbl order">
+      <caption>Table 4. Ordering information</caption>
+      <thead><tr><th scope="col">Channel</th><th scope="col">Address</th><th scope="col">Notes</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">LinkedIn</th><td><a href={LINKS.linkedin} data-magnetic>{short(LINKS.linkedin)} ↗</a></td><td class="pref">Preferred</td></tr>
+        <tr><th scope="row">GitHub</th><td><a href={LINKS.github} data-magnetic>{short(LINKS.github)} ↗</a></td><td></td></tr>
+        <tr><th scope="row">CV</th><td>{LINKS.cv ? <a href={url(LINKS.cv)}>PDF</a> : <span class="ph-in">Placeholder: CV PDF to add</span>}</td><td></td></tr>
+        <tr><th scope="row">Email</th><td>{LINKS.email
+          ? <button class="pill copy" type="button" data-copy={LINKS.email}><span class="mono">{LINKS.email}</span><span class="state" aria-live="polite">Copy</span></button>
+          : <span class="ph-in">Placeholder: address to add</span>}</td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="wrap meta">
+    <span>Local time · Kuala Lumpur <b><time class="clock">--:--:--</time></b> GMT+8</span>
+    <span class="hint">Press <kbd>`</kbd> for the terminal</span>
+    <span>DS-AT · Rev B · Dec 2026 · Supersedes <a href={url('/v0.1/')}>Rev A (v0.1)</a></span>
   </div>
 </footer>
 <style>
-  .foot { border-top: 1px solid var(--line); padding-block: clamp(64px, 10vw, 128px) 32px }
-  .big { font-size: clamp(48px, 10vw, 136px); line-height: .92; font-weight: 800; font-stretch: 118%; letter-spacing: -.02em; margin-top: 16px }
-  .acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px }
+  .foot { padding-top: clamp(48px, 7vw, 80px) }
+  .big { display: flex; gap: .45em; align-items: baseline; font-size: clamp(36px, 6vw, 72px); line-height: 1; font-weight: 800; letter-spacing: -.03em; padding-bottom: 12px; border-bottom: 2px solid var(--ink) }
+  .big .no { color: var(--red); font-size: .45em; letter-spacing: 0 }
+  .lede { margin-top: 14px }
+  .order { margin-top: 24px }
+  .order tbody th { text-transform: none; letter-spacing: 0; font-size: 14.5px; background: none; border-block: 0; border-bottom: 1px solid var(--line); width: 20%; padding-block: 10px }
+  .order td { padding-block: 10px }
+  .order a { font-weight: 600; display: inline-block }
+  .pref { color: var(--red); font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase }
+  .ph-in { color: var(--mute); border: 1px dashed var(--faint); padding: 2px 8px; font-size: 13.5px }
+  .copy { min-height: 32px; font-weight: 400 }
   .copy .state { font: 12px var(--mono); color: var(--faint); min-width: 7ch; text-align: right }
-  .copy.done .state { color: var(--rf) }
-  .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-top: clamp(64px, 10vw, 120px); padding-top: 20px; border-top: 1px solid var(--line) }
+  .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: clamp(48px, 7vw, 80px); padding-block: 14px; border-top: 2px solid var(--ink); font-size: 12.5px; color: var(--faint) }
+  .meta b { color: var(--ink); font-weight: 600 }
+  kbd { font: 11px var(--mono); border: 1px solid var(--line); padding: 0 4px }
   @media (pointer: coarse) { .hint { display: none } }
   .clock { font-variant-numeric: tabular-nums }
+  @media (max-width: 600px) { .order thead, .order td:last-child { display: none } .order tbody th { width: 30% } }
 </style>

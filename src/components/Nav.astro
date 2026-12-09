@@ -9,6 +9,7 @@ const links = [['Work', '/#work'], ['Teams', '/#teams'], ['Log', '/#log'], ['Cra
       <span class="bands" aria-hidden="true"><i style="--c:var(--pw)"></i><i style="--c:var(--em)"></i><i style="--c:var(--rf)"></i><i style="--c:var(--rb)"></i></span>
       <span>Anas Tamer</span>
     </a>
+    <span class="doc mono">DS-AT · Rev B · Dec 2026</span>
     <nav aria-label="Main">
       <ul>
         {links.map(([t, h]) => <li class={h.startsWith('/#') ? 'sec-link' : ''}><a href={url(h)} aria-current={h === here ? 'page' : undefined}>{t}</a></li>)}
@@ -23,18 +24,29 @@ const links = [['Work', '/#work'], ['Teams', '/#teams'], ['Log', '/#log'], ['Cra
       </button>
     </div>
   </div>
+  <div class="rx" aria-hidden="true"><i></i><span></span></div>
 </header>
 <style>
-  .nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line) }
-  .row { display: flex; align-items: center; gap: 12px 24px; min-height: 60px }
-  .mark { display: flex; align-items: center; gap: 10px; font-weight: 800; font-stretch: 120%; text-decoration: none; white-space: nowrap }
+  .nav { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 2px solid var(--ink) }
+  .row { display: flex; align-items: center; gap: 12px 24px; min-height: 56px }
+  .mark { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; text-decoration: none; white-space: nowrap }
+  .doc { font-size: 11.5px; color: var(--faint); white-space: nowrap }
   nav { margin-left: auto }
   ul { list-style: none; display: flex; gap: 4px 22px; margin: 0; padding: 0 }
-  ul a { text-decoration: none; color: var(--mute); font-size: 15px; padding: 10px 0 }
-  ul a:hover, ul a[aria-current] { color: var(--ink) }
-  .tools { display: flex; gap: 8px }
-  .tbtn { display: inline-flex; align-items: center; gap: 8px; min-width: 44px; min-height: 40px; justify-content: center; padding: 0 12px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); cursor: pointer; font-size: 13px }
+  ul a { text-decoration: none; color: var(--mute); font-size: 14.5px; padding: 10px 0 }
+  ul a:hover, ul a[aria-current] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--red) }
+  .tools { display: flex; gap: 6px }
+  .tbtn { display: inline-flex; align-items: center; gap: 8px; min-width: 40px; min-height: 36px; justify-content: center; padding: 0 10px; border: 1px solid var(--line); background: var(--bg); cursor: pointer; font-size: 13px }
   .tbtn:hover { border-color: var(--ink) }
-  kbd { font-size: 11px; color: var(--faint); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; line-height: 16px }
+  kbd { font-size: 11px; color: var(--faint); border: 1px solid var(--line); padding: 0 5px; line-height: 16px }
+  /* Bottom-edge ruler: x marker follows the pointer. */
+  .rx { position: absolute; left: 0; right: 0; bottom: 0; height: 8px; pointer-events: none; color: var(--faint);
+    background: repeating-linear-gradient(to right, currentColor 0 1px, transparent 1px 10px) left bottom / 100% 3px no-repeat,
+                repeating-linear-gradient(to right, currentColor 0 1px, transparent 1px 50px) left bottom / 100% 7px no-repeat }
+  .rx i { position: absolute; left: 0; bottom: 0; width: 1px; height: 10px; background: var(--red); opacity: 0; transition: opacity .2s }
+  .rx span { position: absolute; left: 0; top: calc(100% + 4px); font: 10px/1 var(--mono); color: var(--red); background: var(--bg); opacity: 0; transition: opacity .2s; padding: 2px 4px; margin-left: 3px }
+  :global(.ruler.on) ~ :global(.sheet) .rx i, :global(.ruler.on) ~ :global(.sheet) .rx span { opacity: 1 }
+  @media not ((hover: hover) and (pointer: fine)) { .rx { display: none } }
+  @media (max-width: 900px) { .doc { display: none } }
   @media (max-width: 640px) { .sec-link { display: none } kbd { display: none } .row { gap: 12px } }
 </style>

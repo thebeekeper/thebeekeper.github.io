@@ -8,15 +8,16 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 for (const fig of document.querySelectorAll<HTMLElement>('[data-scope]')) {
   const cv = fig.querySelector('canvas')!, cx = cv.getContext('2d')!;
-  const label = fig.querySelector('.sig')!, chTag = fig.querySelector('.ch')!;
+  const label = fig.querySelector('.sig')!, chTag = fig.querySelector('.ch')!, rd = fig.querySelector<HTMLElement>('.rd')!;
   const probe = document.createElement('span'); probe.hidden = true; fig.append(probe);
   const col = (v: string) => { probe.style.color = `var(--${v})`; return getComputedStyle(probe).color; };
 
   let W = 0, H = 0, colors: Record<string, string> = {}, gridImg: HTMLCanvasElement | null = null;
-  let shown: Field = 'pw', from: Field = 'pw', morph0 = -1, cycle = -1, visible = true, raf = 0;
+  let shown: Field = 'pw', from: Field = 'pw', morph0 = -1, cycle = -1, visible = true, raf = 0, cur = -1, lastT = 0;
+  const RD = rd.textContent;
 
   const paintGrid = () => {
-    colors = Object.fromEntries([...FIELD_KEYS, 'dot'].map(k => [k, col(k)]));
+    colors = Object.fromEntries([...FIELD_KEYS, 'dot', 'ink', 'red'].map(k => [k, col(k)]));
     const dpr = devicePixelRatio || 1;
     gridImg = document.createElement('canvas'); gridImg.width = cv.width; gridImg.height = cv.height;
     const g = gridImg.getContext('2d')!; g.scale(dpr, dpr); g.fillStyle = colors.dot;
@@ -61,13 +62,27 @@ for (const fig of document.querySelectorAll<HTMLElement>('[data-scope]')) {
       }
     }
     cx.globalAlpha = 1;
+    // Cursor: a dotted crosshair on the trace under the pointer, with a readout in divisions.
+    if (cur >= 0) {
+      const i = Math.round(cur * (cols - 1)), v = wb(i / (cols - 1), t)[0];
+      const r = Math.round((1 - (v * .8 + 1) / 2) * (rows - 1));
+      const X = i * CELL + CELL / 2, Y = r * CELL + CELL / 2;
+      cx.fillStyle = colors.ink; cx.globalAlpha = .45;
+      for (let j = 0; j < rows; j += 2) cx.fillRect(X - 1, j * CELL + CELL / 2 - 1, 2, 2);
+      for (let k = 0; k < cols; k += 2) cx.fillRect(k * CELL + CELL / 2 - 1, Y - 1, 2, 2);
+      cx.globalAlpha = 1; cx.strokeStyle = colors.red; cx.lineWidth = 1.5;
+      cx.strokeRect(X - 5.5, Y - 5.5, 11, 11);
+      rd.textContent = `X ${(cur * 10).toFixed(1)} div  Y ${(v * 3.2 >= 0 ? '+' : '') + (v * 3.2).toFixed(1)} div`;
+    }
   }
-  const loop = (now: number) => { draw(now / 1000); raf = visible ? requestAnimationFrame(loop) : 0; };
+  const loop = (now: number) => { lastT = now / 1000; draw(lastT); raf = visible ? requestAnimationFrame(loop) : 0; };
 
   new ResizeObserver(resize).observe(cv);
   document.addEventListener('themechange', () => requestAnimationFrame(resize));
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => requestAnimationFrame(resize));
   document.addEventListener('fieldchange', () => { cycle = -1; if (reduced) draw(0); });
   setLabel(shown);
+  cv.addEventListener('pointermove', e => { const b = cv.getBoundingClientRect(); cur = Math.min(1, Math.max(0, (e.clientX - b.left) / b.width)); if (reduced) draw(lastT); });
+  cv.addEventListener('pointerleave', () => { cur = -1; rd.textContent = RD; if (reduced) draw(lastT); });
   if (!reduced) new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(loop); }).observe(cv);
 }

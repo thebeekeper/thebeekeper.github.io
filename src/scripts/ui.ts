@@ -4,9 +4,27 @@ const root = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 document.querySelector('.theme-toggle')?.addEventListener('click', () => {
-  const dark = (root.dataset.theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
-  setTheme(dark ? 'light' : 'dark');
+  setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
 });
+
+// Rulers: a red tick on the left and top edges tracks the pointer, with its position in px.
+if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const ruler = document.querySelector<HTMLElement>('.ruler'), rx = document.querySelector<HTMLElement>('.rx');
+  if (ruler && rx) {
+    const ry = ruler.querySelector<HTMLElement>('.ry')!, ryn = ruler.querySelector<HTMLElement>('.ry-n')!;
+    const [rxi, rxn] = [rx.querySelector<HTMLElement>('i')!, rx.querySelector<HTMLElement>('span')!];
+    let px = 0, py = 0, raf = 0;
+    const paint = () => {
+      raf = 0;
+      const x = px - rx.getBoundingClientRect().left, y = py + scrollY;
+      rxi.style.translate = rxn.style.translate = `${x}px 0`;
+      ry.style.translate = ryn.style.translate = `0 ${py}px`;
+      rxn.textContent = `x ${Math.round(x)}`; ryn.textContent = `y ${Math.round(y)}`;
+    };
+    addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; ruler.classList.add('on'); raf ||= requestAnimationFrame(paint); }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => ruler.classList.remove('on'));
+  }
+}
 
 const clock = document.querySelector<HTMLTimeElement>('.clock');
 if (clock) {

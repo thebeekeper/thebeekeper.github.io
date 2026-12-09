@@ -11,8 +11,7 @@ const swatch: Record<string, string> = { black: '#111', grey: '#8a8f96', white: 
 ---
 <Base title="Craft — Anas Tamer" description="Small experiments: a dot-matrix scope, an FOC vector widget, a resistor band reader and a terminal.">
   <div class="wrap craft">
-    <p class="cap">§ Craft</p>
-    <h1 class="h2">Craft</h1>
+    <h1 class="dh"><span class="no">A</span>Appendix: Craft</h1>
     <p class="lede">Small experiments from building this site. Each one is live.</p>
 
     <div class="grid">
@@ -60,7 +59,7 @@ anas@kl:~$ filter rb</pre>
 <style>
   .craft { padding-block: clamp(40px, 6vw, 80px) }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; margin-top: 40px }
-  .tile { border: 1px solid var(--line); background: var(--surface); padding: 20px; display: flex; flex-direction: column; gap: 12px }
+  .tile { border: 1px solid var(--line); background: var(--bg); padding: 20px; display: flex; flex-direction: column; gap: 12px }
   .wide { grid-column: 1 / -1 }
   .hd { display: flex; justify-content: space-between; align-items: baseline; gap: 12px }
   h2 { font-size: 18px; font-weight: 700; font-stretch: 108% }
@@ -68,7 +67,7 @@ anas@kl:~$ filter rb</pre>
   .mt { margin-top: 12px }
   .tile :global(.foc) { padding: 0 }
   .br { display: flex; align-items: center; gap: 12px }
-  .br input { font-size: 18px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); width: 10ch }
+  .br input { font-size: 18px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); background: var(--bg); width: 10ch }
   .res { width: 100%; max-width: 360px }
   .out { margin: 0; font-size: 13px; color: var(--mute); min-height: 3em }
   .demo { margin: 0; padding: 12px; background: var(--bg); border: 1px solid var(--line); font-size: 13px; overflow-x: auto; color: var(--mute) }

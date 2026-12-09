@@ -14,7 +14,8 @@ export function setField(k: FieldKey) {
 // Chip groups anywhere on the page.
 document.addEventListener('click', e => {
   const b = (e.target as Element).closest<HTMLButtonElement>('[data-chip]');
-  if (b) setField(b.dataset.chip as FieldKey);
+  // Clicking the selected field again clears it.
+  if (b) setField(b.getAttribute('aria-pressed') === 'true' ? 'all' : b.dataset.chip as FieldKey);
 });
 
 const q = new URLSearchParams(location.search).get('field');

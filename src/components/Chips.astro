@@ -4,7 +4,7 @@ interface Props { label: string; counts?: Record<string, number> }
 const { label, counts } = Astro.props;
 ---
 <div class="chips" role="group" aria-label={label}>
-  <button class="chip" data-chip="all" aria-pressed="true"><i style="background:conic-gradient(var(--pw) 0 25%,var(--em) 0 50%,var(--rf) 0 75%,var(--rb) 0)"></i>All fields{counts && <sup>{counts.all}</sup>}</button>
+  <button class="chip" data-chip="all" aria-pressed="true">All fields{counts && <sup>{counts.all}</sup>}</button>
   {FIELD_KEYS.map(k => (
     <button class="chip" data-chip={k} aria-pressed="false" style={`--c:var(--${k})`}><i></i>{FIELDS[k].n}{counts && <sup>{counts[k]}</sup>}</button>
   ))}

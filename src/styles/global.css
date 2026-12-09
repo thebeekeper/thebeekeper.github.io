@@ -1,13 +1,16 @@
-/* Tokens. Dark is designed first; light is "paper". Field colours are the resistor code. */
+/* Datasheet. White sheet on a grey desk, black ink, one red for section numbers.
+   Field colours are the resistor code and only appear in bands and traces. Dark is the inverted print. */
 :root {
-  color-scheme: light dark;
-  --bg: light-dark(#f6f5f1, #121417);
-  --surface: light-dark(#ffffff, #181b1f);
-  --line: light-dark(#dcdad3, #2a2f36);
-  --dot: light-dark(#dedcd4, #262a31);
-  --ink: light-dark(#16181b, #e8eaed);
-  --mute: light-dark(#5b616b, #9aa1ab);
-  --faint: light-dark(#6a7079, #878e98);
+  color-scheme: light;
+  --desk: light-dark(#e4e3dd, #0a0b0c);
+  --bg: light-dark(#ffffff, #141518);
+  --surface: light-dark(#f1f1ee, #1c1e22);
+  --line: light-dark(#cfcfca, #33363c);
+  --dot: light-dark(#e6e6e2, #25282d);
+  --ink: light-dark(#111111, #ececec);
+  --mute: light-dark(#444444, #b3b6bb);
+  --faint: light-dark(#666666, #90949b);
+  --red: light-dark(#b3201f, #ff6f61);
   --pc: light-dark(#7a4a23, #c98a55);
   --pw: light-dark(#d1243a, #ff5c6c);
   --em: light-dark(#e2700c, #ff9a3d);
@@ -18,75 +21,88 @@
   --accent: var(--ink);
   --sans: 'Archivo Variable', system-ui, sans-serif;
   --mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Mono', Menlo, monospace;
-  --pad: max(4vw, 16px);
+  --pad: clamp(16px, 4vw, 56px);
+  --sheet: 1180px;
   --ease: cubic-bezier(.2, .8, .2, 1);
 }
-:root[data-theme=light] { color-scheme: light }
 :root[data-theme=dark] { color-scheme: dark }
 
 *, *::before, *::after { box-sizing: border-box; min-width: 0 }
 html { scroll-padding-top: 80px; -webkit-text-size-adjust: 100% }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--sans); overflow-x: clip }
+body { margin: 0; background: var(--desk); color: var(--ink); font: 16px/1.55 var(--sans); overflow-x: clip }
 a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px }
-a:hover { text-decoration-color: var(--accent) }
+a:hover { text-decoration-color: var(--red) }
 button { font: inherit; color: inherit }
-:focus-visible { outline: 2px solid var(--rb); outline-offset: 3px; border-radius: 2px }
-::selection { background: var(--accent); color: var(--bg) }
+:focus-visible { outline: 2px solid var(--rb); outline-offset: 2px }
+::selection { background: var(--ink); color: var(--bg) }
 img, svg, canvas { display: block; max-width: 100% }
 h1, h2, h3 { text-wrap: balance; margin: 0 }
 p { text-wrap: pretty }
 
-.wrap { max-width: 1280px; margin: 0 auto; padding-inline: var(--pad) }
-.sec { padding-block: clamp(56px, 8vw, 112px) }
-.mono, .cap { font-family: var(--mono) }
-.cap { font-size: 12px; line-height: 16px; letter-spacing: .04em; text-transform: uppercase; color: var(--faint) }
-.cap b { color: var(--ink); font-weight: 500 }
-.h2 { font-size: clamp(28px, 4vw, 44px); line-height: 1.05; font-weight: 800; font-stretch: 112%; letter-spacing: -.01em }
-.lede { color: var(--mute); margin: 10px 0 0; max-width: 60ch }
+/* The sheet: one long page with a ruled edge. */
+.sheet { max-width: var(--sheet); margin: 0 auto; background: var(--bg); border-inline: 1px solid var(--line); min-height: 100vh }
+.wrap { padding-inline: var(--pad) }
+.sec { padding-block: clamp(40px, 5vw, 64px) 0 }
+.mono { font-family: var(--mono) }
+.cap { font-size: 13px; line-height: 18px; color: var(--faint) }
+.cap b { color: var(--ink); font-weight: 600 }
+.lede { color: var(--mute); margin: 6px 0 0; max-width: 64ch }
 .skip { position: absolute; left: 8px; top: -60px; z-index: 50; background: var(--ink); color: var(--bg); padding: 8px 14px }
 .skip:focus { top: 8px }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
 
-/* Section head: mono § label in a margin column on wide screens. */
-.shead { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 28px }
-@media (min-width: 1000px) { .shead { grid-template-columns: 160px 1fr } .shead > .cap { padding-top: 14px } }
+/* Numbered datasheet headings: "4 Builds". */
+.dh { display: flex; gap: .6em; align-items: baseline; font-size: clamp(20px, 2.2vw, 24px); line-height: 1.2; font-weight: 700; letter-spacing: -.005em; padding-bottom: 8px; border-bottom: 1px solid var(--ink); margin-bottom: 14px }
+.dh .no { color: var(--red); font-variant-numeric: tabular-nums }
+.dh.sm { font-size: 17px; border-bottom-color: var(--line) }
+
+/* Tables: grey header row, hairline rules. */
+.tbl { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.45 }
+.tbl caption { caption-side: top; text-align: left; font-weight: 700; font-size: 13.5px; padding-bottom: 6px }
+.tbl th { text-align: left; font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; background: var(--surface); border-block: 1px solid var(--ink); padding: 7px 10px; white-space: nowrap }
+.tbl td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: baseline }
+.tbl .num { font-family: var(--mono); font-size: 13px; white-space: nowrap }
 
 /* Resistor bands */
-.bands { display: inline-flex; gap: 3px; vertical-align: middle }
-.bands i { width: 4px; height: 16px; border-radius: 1px; background: var(--c) }
+.bands { display: inline-flex; gap: 2px; vertical-align: -2px }
+.bands i { width: 4px; height: 14px; background: var(--c) }
 
 /* Clearly marked placeholders */
-.ph { border: 1px dashed var(--faint); border-radius: 4px; padding: 12px 14px; color: var(--mute); font-size: 15px }
-.ph::before { content: 'PLACEHOLDER'; display: block; font: 500 11px/16px var(--mono); letter-spacing: .06em; color: var(--em); margin-bottom: 2px }
+.ph { border: 1px dashed var(--faint); padding: 10px 12px; color: var(--mute); font-size: 14.5px }
+.ph::before { content: 'PLACEHOLDER'; display: block; font: 700 11px/16px var(--sans); letter-spacing: .08em; color: var(--red); margin-bottom: 2px }
 
-/* Pill buttons */
-.pill { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); text-decoration: none; cursor: pointer; transition: border-color .15s, background .15s }
-.pill:hover { border-color: var(--ink) }
-.pill.pri { background: var(--ink); color: var(--bg); border-color: var(--ink) }
-.pill[aria-disabled=true] { cursor: default; color: var(--mute); border-style: dashed }
+/* Buttons: square, printed. */
+.pill { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 14px; border: 1px solid var(--ink); background: var(--bg); text-decoration: none; cursor: pointer; font-size: 14px; font-weight: 600; transition: background .15s, color .15s }
+.pill:hover { background: var(--ink); color: var(--bg) }
+.pill.pri { background: var(--ink); color: var(--bg) }
+.pill.pri:hover { background: var(--bg); color: var(--ink) }
+.pill[aria-disabled=true] { cursor: default; color: var(--mute); border-style: dashed; border-color: var(--faint); background: none; font-weight: 400 }
 
-/* Field chips */
-.chips { display: flex; flex-wrap: wrap; gap: 8px }
-.chip { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 20px; background: transparent; cursor: pointer; font-size: 15px; transition: border-color .15s }
-.chip i { width: 10px; height: 10px; border-radius: 2px; background: var(--c, var(--ink)) }
-.chip sup { font: 10px var(--mono); color: var(--faint); margin-left: -4px }
-.chip:hover { border-color: var(--mute) }
-.chip[aria-pressed=true] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink) }
+/* Field selector: a row of tabs, pressed one is inverted. */
+.chips { display: flex; flex-wrap: wrap; border: 1px solid var(--ink); width: fit-content; max-width: 100% }
+.chip { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 12px; border: 0; border-right: 1px solid var(--line); background: transparent; cursor: pointer; font-size: 13.5px }
+.chip:last-child { border-right: 0 }
+.chip i { width: 4px; height: 14px; background: var(--c, var(--ink)) }
+.chip sup { font: 11px var(--mono); color: var(--faint) }
+.chip:hover { background: var(--surface) }
+.chip[aria-pressed=true] { background: var(--ink); color: var(--bg) }
+.chip[aria-pressed=true] sup { color: inherit }
 
-/* Figures (Oxide-style): a frame with mono labels sitting on the top edge. */
+/* Figures: hairline frame, centred "Figure N." caption underneath. */
 .fig { margin: 0 }
 .frame { position: relative; border: 1px solid var(--line); background: var(--bg) }
-.frame > .tag { position: absolute; top: -9px; left: 12px; padding: 0 6px; background: var(--bg); font: 11px/16px var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--faint) }
-.frame > .tag.r { left: auto; right: 12px }
-.fig > figcaption { margin-top: 10px }
+.frame > .tag { position: absolute; top: 6px; left: 8px; z-index: 1; font: 11px/16px var(--mono); color: var(--faint) }
+.frame > .tag.r { left: auto; right: 8px }
+.fig > figcaption { margin-top: 8px; text-align: center; font-size: 13.5px; color: var(--mute) }
+.fig > figcaption b { color: var(--ink) }
 .dotfig { width: 100%; height: auto }
 
 /* Page transitions: native cross-document view transitions, no JS. */
 @view-transition { navigation: auto }
-::view-transition-old(root) { animation: .3s var(--ease) both vt-out }
-::view-transition-new(root) { animation: .5s var(--ease) both vt-in }
-@keyframes vt-out { to { opacity: .4; transform: translateY(-24px) } }
-@keyframes vt-in { from { clip-path: inset(100% 0 0 0) } to { clip-path: inset(0) } }
+::view-transition-old(root) { animation: .25s var(--ease) both vt-out }
+::view-transition-new(root) { animation: .45s var(--ease) both vt-in }
+@keyframes vt-out { to { opacity: 0 } }
+@keyframes vt-in { from { clip-path: inset(0 0 100% 0) } to { clip-path: inset(0) } }
 
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none }

@@ -11,76 +11,136 @@ const counts: Record<string, number> = { all: projects.length };
 for (const k of FIELD_KEYS) counts[k] = projects.filter(p => p.data.fields.includes(k)).length;
 ---
 <Base title="Anas Tamer — Electrical engineering builds" description="Anas Tamer, electrical engineering student at Monash University Malaysia. Projects and student-team work across power, embedded, digital, RF, robotics, PCB and software.">
-  <section class="hero">
-    <div class="wrap">
-      <p class="cap">§0 · Kuala Lumpur · Monash University Malaysia</p>
-      <h1 class="name">Anas Tamer</h1>
-      <p class="intro">Electrical engineering student at Monash University Malaysia. I build across <b>power, embedded, digital, RF and robotics</b>, mostly on student teams and at my own bench.</p>
-      <Chips label="Pick a field: changes the signal and filters the work" />
+  <section class="wrap title">
+    <div>
+      <h1>Anas Tamer</h1>
+      <p class="sub">Electrical engineering student · Monash University Malaysia</p>
     </div>
-    <div class="scope-wrap"><Scope /></div>
+    <table class="tbl info">
+      <tbody>
+        <tr><th scope="row">Location</th><td>Kuala Lumpur, GMT+8</td></tr>
+        <tr><th scope="row">Builds</th><td class="num">{projects.length} across {FIELD_KEYS.length} fields</td></tr>
+        <tr><th scope="row">Open to</th><td>Internships, research roles and hardware side projects</td></tr>
+      </tbody>
+    </table>
   </section>
 
-  <section id="work" class="sec">
-    <div class="wrap">
-      <div class="shead"><p class="cap">§1 Work</p><div><h2 class="h2">Builds</h2>
-        <p class="lede">Projects from courses, teams and my own bench. Each row carries its field bands.</p></div></div>
-      <Chips label="Filter builds by field" counts={counts} />
-      <WorkList projects={projects} />
+  <section class="wrap front">
+    <div>
+      <h2 class="dh sm"><span class="no">1</span>Features</h2>
+      <div role="group" aria-label="Pick a field: changes the signal and filters the work"><ul class="feat">
+        {FIELD_KEYS.map(k => (
+          <li><button type="button" data-chip={k} aria-pressed="false" style={`--c:var(--${k})`}>
+            <i></i><b>{FIELDS[k].n}</b><span>{FIELDS[k].sig}</span><span class="num">{counts[k]}</span>
+          </button></li>
+        ))}
+      </ul></div>
+    </div>
+    <div>
+      <h2 class="dh sm"><span class="no">2</span>Applications</h2>
+      <ul class="apps">{TEAMS.map(t => <li><a href="#teams">{t.name}</a>{t.placeholder && <span class="tagph">placeholder</span>}</li>)}</ul>
+    </div>
+    <div>
+      <h2 class="dh sm"><span class="no">3</span>Description</h2>
+      <p class="desc">Electrical engineering student at Monash University Malaysia. I build across power, embedded, digital, RF and robotics, mostly on student teams and at my own bench.</p>
     </div>
   </section>
 
-  <section id="teams" class="sec alt">
-    <div class="wrap">
-      <div class="shead"><p class="cap">§2 Teams</p><div><h2 class="h2">Teams and research</h2>
-        <p class="lede">Where most of the work happens: with other people, on real deadlines.</p></div></div>
-      <div class="rows">
+  <div class="wrap scope-wrap"><Scope /></div>
+
+  <section id="work" class="sec wrap">
+    <h2 class="dh"><span class="no">4</span>Builds</h2>
+    <p class="lede">Projects from courses, teams and my own bench. Each row carries its field bands.</p>
+    <div class="filt"><Chips label="Filter builds by field" counts={counts} /></div>
+    <WorkList projects={projects} />
+  </section>
+
+  <section id="teams" class="sec wrap">
+    <h2 class="dh"><span class="no">5</span>Teams and Research</h2>
+    <p class="lede">Where most of the work happens: with other people, on real deadlines.</p>
+    <table class="tbl teams">
+      <caption>Table 2. Teams</caption>
+      <thead><tr><th scope="col">Team</th><th scope="col">Period</th><th scope="col">Role and work</th></tr></thead>
+      <tbody>
         {TEAMS.map(t => (
-          <div class="row">
-            <div><h3>{t.name}</h3><p class="cap when">{t.when}</p></div>
-            <div>
+          <tr>
+            <th scope="row">{t.name}</th>
+            <td class="when">{t.when}</td>
+            <td>
               {t.placeholder ? <div class="ph">{t.text}</div> : <p>{t.text}</p>}
               {t.items.length > 0 && <ul>{t.items.map(i => <li>{i}</li>)}</ul>}
-            </div>
-          </div>
+            </td>
+          </tr>
         ))}
-      </div>
-    </div>
+      </tbody>
+    </table>
   </section>
 
-  <section id="log" class="sec">
-    <div class="wrap">
-      <div class="shead"><p class="cap">§3 Log</p><div><h2 class="h2">Lab log</h2>
-        <p class="lede">Short notes from the bench, newest first. Failures included.</p></div></div>
-      <ol class="log">
+  <section id="log" class="sec wrap">
+    <h2 class="dh"><span class="no">6</span>Revision History</h2>
+    <p class="lede">The lab log. Short notes from the bench, newest first. Failures included.</p>
+    <table class="tbl log">
+      <caption>Table 3. Lab log</caption>
+      <thead><tr><th scope="col">Date</th><th scope="col">Field</th><th scope="col">Change</th></tr></thead>
+      <tbody>
         {LOG.map(([d, k, t]) => (
-          <li><span class="cap">{d}</span><span class="bands" title={FIELDS[k].n}><i style={`--c:var(--${k})`}></i><span class="sr">{FIELDS[k].n}</span></span><span>{t}</span></li>
+          <tr><td class="num">{d}</td><td class="fld"><span class="bands" aria-hidden="true"><i style={`--c:var(--${k})`}></i></span> {FIELDS[k].n}</td><td>{t}</td></tr>
         ))}
-      </ol>
-    </div>
+      </tbody>
+    </table>
   </section>
 </Base>
 
 <style>
-  .hero { padding-top: clamp(40px, 7vw, 96px) }
-  .name { font-size: clamp(52px, 11vw, 148px); line-height: .9; font-weight: 850; font-stretch: 125%; letter-spacing: -.025em; margin: 18px 0 0; overflow-wrap: anywhere }
-  .intro { font-size: clamp(18px, 2vw, 22px); max-width: 44ch; color: var(--mute); margin: 22px 0 28px }
-  .intro b { color: var(--ink); font-weight: 600 }
-  .scope-wrap { margin-top: clamp(40px, 5vw, 64px) }
-  .scope-wrap :global(figcaption) { padding-inline: var(--pad); max-width: 1280px; margin-inline: auto }
-  .alt { background: var(--surface); border-block: 1px solid var(--line) }
-  .rows { border-top: 1px solid var(--line) }
-  .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 8px 40px; padding: 28px 0; border-bottom: 1px solid var(--line) }
-  .row h3 { font-size: 22px; font-weight: 700; font-stretch: 108% }
-  .when { margin: 6px 0 0 }
-  .row p { margin: 0 0 8px }
-  .row ul { margin: 0; padding-left: 18px; color: var(--mute) }
-  .log { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line) }
-  .log li { display: grid; grid-template-columns: 120px 16px 1fr; gap: 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line) }
-  @media (min-width: 1000px) { .rows, .log, #work :global(.chips), #work :global(.count), #work :global(.list) { margin-left: 184px } }
-  @media (max-width: 700px) {
-    .row { grid-template-columns: 1fr }
-    .log li { grid-template-columns: 16px 1fr; gap: 4px 12px }
-    .log li .cap { grid-column: 1 / -1 }
+  .title { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 24px 48px; align-items: end; padding-block: clamp(32px, 5vw, 56px) 20px; border-bottom: 1px solid var(--ink) }
+  h1 { font-size: clamp(44px, 8vw, 96px); line-height: .92; font-weight: 800; letter-spacing: -.03em }
+  .sub { font-size: clamp(16px, 1.6vw, 19px); font-weight: 600; margin: 14px 0 0 }
+  .info th { width: 1%; background: none; border: 0; border-bottom: 1px solid var(--line); padding-left: 0; color: var(--faint) }
+  .info td { padding-right: 0 }
+  .info tr:first-child > * { border-top: 1px solid var(--ink) }
+
+  .front { display: grid; grid-template-columns: 1.25fr 1fr 1.1fr; gap: 32px 40px; padding-block: 28px 36px }
+  .feat, .apps { list-style: none; margin: 0; padding: 0 }
+  .feat button { width: 100%; display: grid; grid-template-columns: 4px 76px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 6px 8px 6px 0; border: 0; border-bottom: 1px solid var(--line); background: none; cursor: pointer; text-align: left; font-size: 14px }
+  .feat i { height: 14px; background: var(--c) }
+  .feat b { font-weight: 700 }
+  .feat span { color: var(--mute) }
+  .feat .num { font: 12px var(--mono); color: var(--faint) }
+  .feat button:hover { background: var(--surface) }
+  .feat button[aria-pressed=true] { background: var(--ink); color: var(--bg); padding-left: 8px; grid-template-columns: 4px 68px minmax(0, 1fr) auto }
+  .feat button[aria-pressed=true] span { color: inherit }
+  .apps li { padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; display: flex; justify-content: space-between; gap: 8px }
+  .apps a { text-decoration: none; font-weight: 600 }
+  .apps a:hover { text-decoration: underline; text-decoration-color: var(--red) }
+  .tagph { font-size: 11px; color: var(--red); letter-spacing: .06em; text-transform: uppercase }
+  .desc { margin: 0; font-size: 16px; color: var(--mute) }
+
+  .scope-wrap { padding-bottom: 8px }
+  .filt { margin: 20px 0 4px }
+
+  .teams { margin-top: 20px }
+  .teams tbody th { font-size: 15px; text-transform: none; letter-spacing: 0; background: none; border-block: 0; border-bottom: 1px solid var(--line); white-space: normal; padding: 12px 10px; vertical-align: top; width: 22% }
+  .teams td { padding-block: 12px }
+  .teams .when { color: var(--mute); width: 18% }
+  .teams p { margin: 0 0 6px }
+  .teams ul { margin: 0; padding-left: 18px; color: var(--mute) }
+  .log { margin-top: 20px }
+  .log .num { width: 1% }
+  .log .fld { white-space: nowrap; width: 1%; color: var(--mute) }
+
+  @media (max-width: 1000px) { .front { grid-template-columns: 1fr 1fr } .front > :first-child { grid-column: 1 / -1 } }
+  @media (max-width: 760px) {
+    .title, .front { grid-template-columns: 1fr }
+    .feat button { grid-template-columns: 4px 72px minmax(0, 1fr) auto }
+    .teams thead { display: none }
+    .teams tr, .teams tbody th, .teams td { display: block; width: auto }
+    .teams tbody th { border: 0; padding: 14px 0 0 }
+    .teams td { border: 0; padding: 2px 0 }
+    .teams tr { border-bottom: 1px solid var(--line); padding-bottom: 12px }
+    .log thead { display: none }
+    .log tr { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid var(--line) }
+    .log td { border: 0; padding: 0; width: auto }
+    .log td:last-child { grid-column: 1 / -1 }
   }
+  @media (max-width: 420px) { .feat button span:not(.num) { display: none } .feat button { grid-template-columns: 4px 1fr auto } }
 </style>

@@ -1,18 +1,17 @@
 ---
 interface Props { height?: string }
-const { height = 'clamp(200px, 32vh, 340px)' } = Astro.props;
+const { height = 'clamp(200px, 30vh, 320px)' } = Astro.props;
 ---
 <figure class="fig scope" data-scope>
   <div class="frame">
     <span class="tag ch">CH1 · Power</span>
-    <span class="tag r">Illustration, not a measurement</span>
+    <span class="tag r rd" aria-hidden="true">Illustration, not a measurement</span>
     <canvas role="img" aria-label="Dot-matrix trace: Three-phase motor currents" style={`height:${height}`}></canvas>
   </div>
-  <figcaption class="cap"><b>Fig. 1</b> — One signal, many domains · <span class="sig">Three-phase motor currents, power</span></figcaption>
+  <figcaption><b>Figure 1.</b> One signal, many domains: <span class="sig">Three-phase motor currents, power</span></figcaption>
 </figure>
 <style>
-  canvas { width: 100%; display: block }
-  .frame { border-inline: 0 }
-  figcaption { margin-top: 12px }
+  canvas { width: 100%; display: block; cursor: crosshair }
+  .rd { font-variant-numeric: tabular-nums }
 </style>
 <script>import '../scripts/scope';</script>

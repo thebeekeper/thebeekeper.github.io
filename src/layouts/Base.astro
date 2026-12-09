@@ -25,8 +25,7 @@ const termData = {
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#e4e3dd" />
   <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
   <script is:inline>
     (function () {
@@ -54,9 +53,12 @@ const termData = {
     })();
   </script>
   <a class="skip" href="#main">Skip to content</a>
-  <Nav />
-  <main id="main"><slot /></main>
-  <Footer />
+  <div class="ruler" aria-hidden="true"><i class="ry"></i><span class="ry-n"></span></div>
+  <div class="sheet">
+    <Nav />
+    <main id="main"><slot /></main>
+    <Footer />
+  </div>
   <Terminal />
   <script type="application/json" id="term-data" set:html={JSON.stringify(termData)} />
   <script>import '../scripts/ui';</script>
@@ -65,14 +67,23 @@ const termData = {
 
 <style is:global>
   .intro-ov { display: none }
-  html.intro .intro-ov { display: grid; place-items: center; position: fixed; inset: 0; z-index: 100; background: #121417; color: #e8eaed; animation: lift .45s .85s var(--ease) forwards; border-radius: 0 0 50% 50% / 0 0 0 0 }
+  html.intro .intro-ov { display: grid; place-items: center; position: fixed; inset: 0; z-index: 100; background: var(--bg); color: var(--ink); animation: lift .45s .85s var(--ease) forwards; border-radius: 0 0 50% 50% / 0 0 0 0 }
   html.intro body { overflow: hidden }
   .intro-ov span { grid-area: 1 / 1; font: 500 clamp(28px, 5vw, 44px) var(--sans); display: flex; align-items: center; gap: 14px; opacity: 0 }
-  .intro-ov span::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #ff5c6c }
+  .intro-ov span::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--pw) }
   .intro-ov span:nth-child(1) { animation: word .45s 0s both }
   .intro-ov span:nth-child(2) { animation: word2 .45s .42s both }
-  .intro-ov span:nth-child(2)::before { background: #3ccf84 }
+  .intro-ov span:nth-child(2)::before { background: var(--rf) }
   @keyframes word { 0% { opacity: 0; transform: translateY(8px) } 20%, 80% { opacity: 1; transform: none } 100% { opacity: 0 } }
   @keyframes word2 { 0% { opacity: 0; transform: translateY(8px) } 25%, 100% { opacity: 1; transform: none } }
+  /* Left-edge ruler: the y marker follows the pointer (fine pointers only). */
+  .ruler { position: fixed; top: 0; bottom: 0; left: max(0px, calc(50% - var(--sheet) / 2 - 15px)); width: 14px; z-index: 5; pointer-events: none; color: var(--faint);
+    background: repeating-linear-gradient(to bottom, currentColor 0 1px, transparent 1px 10px) right top / 4px 100% no-repeat,
+                repeating-linear-gradient(to bottom, currentColor 0 1px, transparent 1px 50px) right top / 9px 100% no-repeat }
+  .ry { position: absolute; right: 0; top: 0; width: 14px; height: 1px; background: var(--red); opacity: 0; transition: opacity .2s }
+  .ry-n { position: absolute; left: 18px; top: 0; font: 10px/1 var(--mono); color: var(--red); opacity: 0; transition: opacity .2s; white-space: nowrap }
+  .ruler.on .ry, .ruler.on .ry-n { opacity: 1 }
+  @media not ((hover: hover) and (pointer: fine)) { .ruler { display: none } }
+  @media (max-width: 1240px) { .ry-n { display: none } }
   @keyframes lift { to { transform: translateY(-100%); border-radius: 0 0 50% 50% / 0 0 18% 18% } }
 </style>
