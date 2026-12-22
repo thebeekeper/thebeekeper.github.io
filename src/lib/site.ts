@@ -46,7 +46,6 @@ export const LOG: [string, Field, string][] = [
   ['24 Nov 2026', 'rb', 'Gesture rover demoed live. Lidar stop and avoid worked indoors.'],
   ['Nov 2026', 'em', 'Pulled the horn off the Driver Interface Node so it stays outside the joulemeter.'],
   ['Sep 2026', 'pc', 'SD board: 4-bit bus stable at 10 MHz after a reformat. CRC errors at 15 and 20 MHz.'],
-  ['Sep 2026', 'rf', 'Bought a NanoVNA-H. First sweeps.'],
 ];
 
 export const url = (p: string) => (import.meta.env.BASE_URL.replace(/\/$/, '') + p) || '/';
