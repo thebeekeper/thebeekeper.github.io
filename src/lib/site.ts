@@ -22,7 +22,7 @@ export const TEAMS = [
   {
     name: 'Hyperion Racing', when: 'Shell Eco-marathon, since Jan 2026',
     text: "Leadership role on the electrical side, running sub-teams that build the car's boards and electronics. Competing at Shell Eco-marathon Europe in Poland.",
-    items: ["Driver Interface Node: the car's CAN driver-input board", 'Traction inverter research: FOC, current sensing, motor selection with sponsor maxon', 'Team-wide connector standard (Qwiic pin order) across every board'],
+    items: ["Driver Interface Node: the car's CAN driver-input board", 'Traction inverter research: FOC, current sensing, motor selection with sponsor maxon', 'Team-wide connector standard (Qwiic pin order) across every board', 'Soldering and desoldering workshop (Dec 2026)'],
   },
   {
     name: 'Autonomy and sensing team', when: 'Nov 2026',
@@ -33,11 +33,6 @@ export const TEAMS = [
     name: 'Research assistant', when: 'Add dates', placeholder: true,
     text: 'Add your RA role here: lab or supervisor, the question you worked on, and one result.',
     items: [],
-  },
-  {
-    name: 'Engineering club', when: 'Workshops',
-    text: 'Teaching hands-on skills to students who have never held an iron.',
-    items: ['Soldering and desoldering workshop (Dec 2026)', 'MECC 2026: line-following robot workshop for high-school students, including LiPo charging safety'],
   },
 ];
 
