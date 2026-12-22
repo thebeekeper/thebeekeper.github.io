@@ -9,6 +9,7 @@ import { TEAMS, LOG, FIELDS, FIELD_KEYS } from '../lib/site';
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const counts: Record<string, number> = { all: projects.length };
 for (const k of FIELD_KEYS) counts[k] = projects.filter(p => p.data.fields.includes(k)).length;
+const used = FIELD_KEYS.filter(k => counts[k]); // fields without a build are not listed
 ---
 <Base title="Anas Tamer — Electrical engineering builds" description="Anas Tamer, electrical engineering student at Monash University Malaysia. Projects and student-team work across power, embedded, digital, RF, robotics, PCB and software.">
   <section class="wrap title">
@@ -19,7 +20,7 @@ for (const k of FIELD_KEYS) counts[k] = projects.filter(p => p.data.fields.inclu
     <table class="tbl info">
       <tbody>
         <tr><th scope="row">Location</th><td>Kuala Lumpur, GMT+8</td></tr>
-        <tr><th scope="row">Builds</th><td class="num">{projects.length} across {FIELD_KEYS.length} fields</td></tr>
+        <tr><th scope="row">Builds</th><td class="num">{projects.length} across {used.length} fields</td></tr>
         <tr><th scope="row">Open to</th><td>Internships, research roles and hardware side projects</td></tr>
       </tbody>
     </table>
@@ -29,7 +30,7 @@ for (const k of FIELD_KEYS) counts[k] = projects.filter(p => p.data.fields.inclu
     <div>
       <h2 class="dh sm"><span class="no">1</span>Features</h2>
       <div role="group" aria-label="Pick a field: changes the signal and filters the work"><ul class="feat">
-        {FIELD_KEYS.map(k => (
+        {used.map(k => (
           <li><button type="button" data-chip={k} aria-pressed="false" style={`--c:var(--${k})`}>
             <i></i><b>{FIELDS[k].n}</b><span>{FIELDS[k].sig}</span><span class="num">{counts[k]}</span>
           </button></li>

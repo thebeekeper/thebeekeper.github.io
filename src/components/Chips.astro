@@ -5,7 +5,7 @@ const { label, counts } = Astro.props;
 ---
 <div class="chips" role="group" aria-label={label}>
   <button class="chip" data-chip="all" aria-pressed="true">All fields{counts && <sup>{counts.all}</sup>}</button>
-  {FIELD_KEYS.map(k => (
+  {FIELD_KEYS.filter(k => !counts || counts[k]).map(k => (
     <button class="chip" data-chip={k} aria-pressed="false" style={`--c:var(--${k})`}><i></i>{FIELDS[k].n}{counts && <sup>{counts[k]}</sup>}</button>
   ))}
 </div>

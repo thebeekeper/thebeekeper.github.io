@@ -17,6 +17,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const paint = () => {
       raf = 0;
       const x = px - rx.getBoundingClientRect().left, y = py + scrollY;
+      rxi.style.visibility = rxn.style.visibility = x < 0 || x > rx.clientWidth ? 'hidden' : ''; // pointer is off the sheet
       rxi.style.translate = rxn.style.translate = `${x}px 0`;
       ry.style.translate = ryn.style.translate = `0 ${py}px`;
       rxn.textContent = `x ${Math.round(x)}`; ryn.textContent = `y ${Math.round(y)}`;
