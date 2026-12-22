@@ -1,8 +1,8 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 
-// For a GitHub Pages project repo (user.github.io/repo/), set site and base: '/repo'.
+// Served from the root of thebeekeper.github.io. When a custom domain is added, change site to it.
 export default defineConfig({
-  site: 'https://example.com',
+  site: 'https://thebeekeper.github.io',
   integrations: [mdx()],
 });

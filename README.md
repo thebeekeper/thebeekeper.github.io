@@ -18,9 +18,6 @@ npm test           # resistor band parser tests
 Hyperion boards: photos or renders only. Never add schematics or design files.
 
 ## Deploy
-**Vercel:** import the repo, accept the detected Astro preset. Nothing else.
+Every push to `main` publishes to https://thebeekeper.github.io through `.github/workflows/deploy.yml`.
 
-**GitHub Pages:** `.github/workflows/deploy.yml` is ready.
-1. Push to `main` on GitHub (commit `package-lock.json`).
-2. Repo Settings → Pages → Source: **GitHub Actions**.
-3. In `astro.config.mjs` set `site` to `https://<user>.github.io`. If the repo is not named `<user>.github.io`, also set `base: '/<repo>'`.
+Custom domain: add it in the repo's Settings → Pages, then set `site` in `astro.config.mjs` to match.
