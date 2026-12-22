@@ -13,22 +13,3 @@ export const WAVES: Record<Field, (x: number, t: number) => number[]> = {
   pc: (x, t) => { let y = -.7; for (const [q, v, h] of [[.22, -.45, .25], [.5, -.2, .3], [.74, .1, .15]]) { if (x > q) { const d = x - q; y = v + h * Math.exp(-d * 40) * Math.cos(d * 120 - t * 4); } } return [y]; },
   sw: (x, t) => { const p = (x * 5 - t * .8) % 1; return [((p + 1) % 1) * 1.4 - .7]; },
 };
-
-/** Static dot-matrix SVG of a field's signal, rendered at build time (no JS). */
-export function dotFig(k: Field, cols = 60, rows = 15): string {
-  const w = WAVES[k], c = cols * 4, r = rows * 4;
-  let grid = '', lit = '';
-  for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) grid += `M${i * 4 + 2} ${j * 4 + 2}h.01`;
-  const seen = new Set<string>();
-  const n = w(0, 0).length;
-  for (let ch = 0; ch < n; ch++) {
-    let prev = -1;
-    for (let i = 0; i < cols; i++) {
-      const row = Math.round((1 - (w(i / (cols - 1), 0)[ch] + 1) / 2) * (rows - 1));
-      const from = prev < 0 ? row : Math.min(prev, row), to = prev < 0 ? row : Math.max(prev, row);
-      for (let j = from; j <= to; j++) { const key = `${i},${j},${ch}`; if (!seen.has(key)) { seen.add(key); lit += `M${i * 4 + 2} ${j * 4 + 2}h.01`; } }
-      prev = row;
-    }
-  }
-  return `<svg viewBox="0 0 ${c} ${r}" preserveAspectRatio="none" aria-hidden="true" class="dotfig"><path d="${grid}" stroke="var(--dot)" stroke-width="1.3" stroke-linecap="square"/><path d="${lit}" stroke="var(--${k})" stroke-width="2.6" stroke-linecap="square"/></svg>`;
-}

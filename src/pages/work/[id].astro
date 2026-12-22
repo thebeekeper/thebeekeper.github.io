@@ -1,99 +1,85 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import Fig from '../../components/Fig.astro';
-import Foc from '../../components/Foc.astro';
+import Art from '../../components/Art.astro';
+import BusTable from '../../components/BusTable.astro';
 import Placeholder from '../../components/Placeholder.astro';
 import { FIELDS, url } from '../../lib/site';
-import { dotFig } from '../../lib/waves';
 
 export async function getStaticPaths() {
   const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-  return all.map((p, i) => ({ params: { id: p.id }, props: { p, prev: all[i - 1], next: all[i + 1] } }));
+  return all.map((p, i) => ({ params: { id: p.id }, props: { p, prev: all.at(i - 1)!, next: all[(i + 1) % all.length] } }));
 }
 const { p, prev, next } = Astro.props;
 const { Content } = await render(p);
 const d = p.data;
-const first = d.fields[0];
-const code = (o: number) => `AT-${String(o).padStart(2, '0')}`;
-const pn = code(d.order);
 ---
 <Base title={`${d.title} — Anas Tamer`} description={d.summary}>
-  <article class="paper" style={`--accent:var(--${first})`}>
-    <div class="wrap">
-      <a class="back" href={url('/#work')}>← All builds</a>
-      <header class="title">
-        <div>
-          <p class="pno mono">{pn}</p>
-          <h1>{d.title}</h1>
-          <p class="abstract">{d.summary}</p>
-        </div>
-        <div>
-          <table class="tbl info">
-            <tbody>
-              <tr><th scope="row">Field</th><td><span class="bands" aria-hidden="true">{d.fields.map(f => <i style={`--c:var(--${f})`}></i>)}</span> {d.fields.map(f => FIELDS[f].n).join(', ')}</td></tr>
-              <tr><th scope="row">Context</th><td>{d.context}</td></tr>
-              <tr><th scope="row">Year</th><td class="num">{d.year}</td></tr>
-              <tr><th scope="row">Status</th><td class="st">{d.status}</td></tr>
-            </tbody>
-          </table>
-          <button class="pill copy" type="button" data-copy="location" data-label="Copy link"><span class="state" aria-live="polite">Copy link</span></button>
-        </div>
-      </header>
-
-      <div class="body">
-        <h2>Features</h2>
-        <ul class="specs">{d.specs.map(s => <li>{s}</li>)}</ul>
-        <Fig caption={`${FIELDS[first].sig}: the signature of this project's main field. Illustration, not a measurement.`} right={FIELDS[first].n}>
-          <div class="sig" set:html={dotFig(first, 72, 14)} />
-        </Fig>
-        <Content components={{ Fig, Foc, Placeholder }} />
-        <h2>Photos and Files</h2>
-        <Fig caption="Photos or renders of the build.">
-          <div class="pad">
-            <Placeholder>Add board photos or renders here.{d.team === 'hyperion' && ' Hyperion team boards: photos or renders only. Schematics and design files are not published.'}</Placeholder>
-          </div>
-        </Fig>
+  <article class="wrap" style={`--c:var(--${d.fields[0]})`}>
+    <a class="back" href={url('/#projects')}>← All projects</a>
+    <header class="top">
+      <div>
+        <h1>{d.title}</h1>
+        <p class="sum">{d.summary}</p>
+        <p class="fs">{d.fields.map(f => <span style={`--c:var(--${f})`}>{FIELDS[f].n}</span>)}</p>
+        <p class="meta">{d.status} · {d.context} · {d.year}</p>
       </div>
+      <figure>
+        <div class="tile live" style={`view-transition-name:art-${p.id}`}><Art id={p.id} label={`Drawing of the ${d.title}`} /></div>
+        <figcaption>Illustration, not a design file</figcaption>
+      </figure>
+    </header>
 
-      <nav class="pn" aria-label="More projects">
-        {prev ? <a href={url(`/work/${prev.id}/`)}><span>← Previous · {code(prev.data.order)}</span>{prev.data.title}</a> : <span />}
-        {next ? <a class="nx" href={url(`/work/${next.id}/`)}><span>Next · {code(next.data.order)} →</span>{next.data.title}</a> : <span />}
-      </nav>
-    </div>
+    <ul class="specs" aria-label="Specs">{d.specs.map(s => <li>{s}</li>)}</ul>
+
+    <section class="part"><h2>Why</h2><p class="why">{d.why}</p></section>
+    <section class="part"><h2>What I did</h2><ol class="did">{d.did.map(s => <li>{s}</li>)}</ol></section>
+    {p.body?.trim() && <section class="part"><h2>Results</h2><div><Content components={{ BusTable }} /></div></section>}
+    {d.broke && <section class="part"><h2>What broke</h2><ul class="broke">{d.broke.map(s => <li>{s}</li>)}</ul></section>}
+    <section class="part"><h2>Photos</h2><Placeholder>Photos or renders of the build</Placeholder></section>
+
+    <nav class="pn" aria-label="More projects">
+      {[['← Previous', prev], ['Next →', next]].map(([l, q]: any) => (
+        <a href={url(`/work/${q.id}/`)} style={`--c:var(--${q.data.fields[0]})`}><div class="tile"><Art id={q.id} /></div><div><span>{l}</span><b>{q.data.title}</b></div></a>
+      ))}
+    </nav>
   </article>
 </Base>
 
 <style>
-  .paper { padding-top: 16px; counter-reset: sec }
-  .back { display: inline-block; font-size: 14px; text-decoration: none; color: var(--mute); padding: 8px 0 }
-  .back:hover { color: var(--ink) }
-  .title { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 24px 48px; align-items: end; padding-block: 16px 24px; border-bottom: 1px solid var(--ink) }
-  .pno { margin: 0; color: var(--red); font-size: 14px; font-weight: 600 }
-  h1 { font-size: clamp(34px, 5.5vw, 64px); line-height: 1; font-weight: 800; letter-spacing: -.025em; margin: 6px 0 14px }
-  .abstract { font-size: clamp(16px, 1.7vw, 19px); color: var(--mute); max-width: 56ch; margin: 0 }
-  .info th { width: 1%; background: none; border: 0; border-bottom: 1px solid var(--line); padding-left: 0; color: var(--faint) }
-  .info td { padding-right: 0 }
-  .info tr:first-child > * { border-top: 1px solid var(--ink) }
-  .info .st { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase }
-  .copy { margin-top: 12px; min-height: 36px; font: 12.5px var(--mono) }
-  .copy.done { background: var(--ink); color: var(--bg) }
-  .body { max-width: 780px; padding-bottom: 32px }
-  .body :global(h2) { counter-increment: sec; display: flex; gap: .6em; align-items: baseline; font-size: 21px; font-weight: 700; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--ink) }
-  .body :global(h2)::before { content: counter(sec); color: var(--red) }
-  .body :global(p), .body :global(li) { font-size: 16.5px }
-  .body :global(ul) { padding-left: 20px }
-  .body :global(li) { margin: 5px 0 }
-  .body :global(li::marker) { color: var(--red) }
-  .specs { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; margin: 0 }
-  .sig { padding: 24px 16px 12px }
-  .pad { padding: 16px }
-  .pn { display: grid; grid-template-columns: 1fr 1fr; border-block: 1px solid var(--ink); margin-bottom: 8px }
-  .pn a { display: grid; gap: 2px; text-decoration: none; font-size: 16px; font-weight: 700; padding: 12px 0 }
-  .pn span { font: 12px var(--mono); color: var(--red); font-weight: 400 }
-  .pn .nx { text-align: right; justify-items: end; border-left: 1px solid var(--line) }
-  .pn a:hover { background: var(--surface) }
-  @media (min-width: 1000px) { .body { margin-left: 0 } }
-  @media (max-width: 760px) { .title { grid-template-columns: 1fr } .specs { grid-template-columns: 1fr } }
-  @media (max-width: 600px) { .pn a { font-size: 15px } }
+  .back { display: inline-block; font-size: 15px; font-weight: 600; text-decoration: none; padding: 18px 0 10px }
+  .back:hover { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px }
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 24px 48px; align-items: center }
+  h1 { font-size: clamp(36px, 5.2vw, 64px); line-height: .98; font-weight: 800; letter-spacing: -.03em }
+  .sum { font-size: clamp(17px, 1.8vw, 20px); line-height: 1.4; margin: 16px 0 }
+  .fs { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; font-weight: 600; font-size: 15px }
+  .fs span { display: inline-flex; align-items: center; gap: 7px }
+  .fs span::before { content: ''; width: 5px; height: 15px; background: var(--c) }
+  .meta { margin: 6px 0 0; color: var(--mute); font-size: 15px }
+  figure { margin: 0 }
+  figcaption { margin-top: 6px; font-size: 12.5px; color: var(--faint); text-align: right }
+  .tile { border: 1px solid var(--line); background: radial-gradient(var(--dot) 1px, transparent 1.4px) 0 0 / 12px 12px }
+  .top .tile { padding: clamp(14px, 3vw, 32px) }
+  .specs { list-style: none; display: flex; flex-wrap: wrap; margin: 28px 1px 0 0; padding: 0 }
+  .specs li { flex: 1 1 150px; border: 1px solid var(--line); margin: 0 -1px -1px 0; padding: 16px; font: 600 15px/1.3 var(--mono); text-align: center }
+  .part { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 12px 32px; padding: 28px 0; border-bottom: 1px solid var(--line) }
+  h2 { font-size: 21px; font-weight: 700; line-height: 1.3 }
+  .why { margin: 0; font-size: clamp(18px, 2.1vw, 23px); line-height: 1.35; max-width: 36em }
+  .did { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; counter-reset: n }
+  .did li { position: relative; counter-increment: n; display: flex; gap: 14px; font-size: 17px; line-height: 28px }
+  .did li::before { content: counter(n); flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--c); font: 600 13px var(--mono); background: var(--bg) }
+  .did li:not(:last-child)::after { content: ''; position: absolute; left: 13px; top: 28px; bottom: -16px; width: 2px; background: var(--c) }
+  .broke { margin: 0; padding-left: 20px; font-size: 17px }
+  .pn { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding-top: 32px }
+  .pn a { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; align-items: center; text-decoration: none }
+  .pn .tile { padding: 8px }
+  .pn span { display: block; font-size: 14px; color: var(--mute) }
+  .pn a:hover .tile { border-color: var(--ink) }
+  .pn a:hover b { text-decoration: underline; text-decoration-color: var(--c); text-decoration-thickness: 2px; text-underline-offset: 4px }
+  @media (max-width: 760px) {
+    .top { grid-template-columns: 1fr }
+    figure { order: -1 }
+    .part { grid-template-columns: 1fr; padding: 22px 0 }
+    .pn { gap: 14px } .pn a { grid-template-columns: 1fr; gap: 8px; align-items: start }
+  }
 </style>

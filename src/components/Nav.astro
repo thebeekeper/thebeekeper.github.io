@@ -1,7 +1,7 @@
 ---
 import { url } from '../lib/site';
 const here = Astro.url.pathname;
-const links = [['Work', '/#work'], ['Teams', '/#teams'], ['Log', '/#log'], ['Craft', '/craft/']];
+const links = [['Projects', '/#projects'], ['Timeline', '/#timeline'], ['Demos', '/craft/'], ['Contact', '#contact']];
 ---
 <header class="nav">
   <div class="wrap row">
@@ -9,10 +9,9 @@ const links = [['Work', '/#work'], ['Teams', '/#teams'], ['Log', '/#log'], ['Cra
       <span class="bands" aria-hidden="true"><i style="--c:var(--pw)"></i><i style="--c:var(--em)"></i><i style="--c:var(--rf)"></i><i style="--c:var(--rb)"></i></span>
       <span>Anas Tamer</span>
     </a>
-    <span class="doc mono">DS-AT · Rev B · Dec 2026</span>
     <nav aria-label="Main">
       <ul>
-        {links.map(([t, h]) => <li class={h.startsWith('/#') ? 'sec-link' : ''}><a href={url(h)} aria-current={h === here ? 'page' : undefined}>{t}</a></li>)}
+        {links.map(([t, h]) => <li><a href={h[0] === '#' ? h : url(h)} aria-current={url(h) === here ? 'page' : t === 'Projects' && here.includes('/work/') ? 'true' : undefined}>{t}</a></li>)}
       </ul>
     </nav>
     <div class="tools">
@@ -30,11 +29,10 @@ const links = [['Work', '/#work'], ['Teams', '/#teams'], ['Log', '/#log'], ['Cra
   .nav { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 2px solid var(--ink) }
   .row { display: flex; align-items: center; gap: 12px 24px; min-height: 56px }
   .mark { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; text-decoration: none; white-space: nowrap }
-  .doc { font-size: 11.5px; color: var(--faint); white-space: nowrap }
   nav { margin-left: auto }
   ul { list-style: none; display: flex; gap: 4px 22px; margin: 0; padding: 0 }
-  ul a { text-decoration: none; color: var(--mute); font-size: 14.5px; padding: 10px 0 }
-  ul a:hover, ul a[aria-current] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--red) }
+  ul a { display: block; text-decoration: none; font-size: 16px; font-weight: 600; line-height: 24px; padding: 10px 0 7px; border-bottom: 3px solid transparent }
+  ul a:hover, ul a[aria-current] { border-color: var(--red) }
   .tools { display: flex; gap: 6px }
   .tbtn { display: inline-flex; align-items: center; gap: 8px; min-width: 40px; min-height: 36px; justify-content: center; padding: 0 10px; border: 1px solid var(--line); background: var(--bg); cursor: pointer; font-size: 13px }
   .tbtn:hover { border-color: var(--ink) }
@@ -47,6 +45,12 @@ const links = [['Work', '/#work'], ['Teams', '/#teams'], ['Log', '/#log'], ['Cra
   .rx span { position: absolute; left: 0; top: calc(100% + 4px); font: 10px/1 var(--mono); color: var(--red); background: var(--bg); opacity: 0; transition: opacity .2s; padding: 2px 4px; margin-left: 3px }
   :global(.ruler.on) ~ :global(.sheet) .rx i, :global(.ruler.on) ~ :global(.sheet) .rx span { opacity: 1 }
   @media not ((hover: hover) and (pointer: fine)) { .rx { display: none } }
-  @media (max-width: 900px) { .doc { display: none } }
-  @media (max-width: 640px) { .sec-link { display: none } kbd { display: none } .row { gap: 12px } }
+  @media (max-width: 640px) {
+    kbd { display: none }
+    .row { flex-wrap: wrap; gap: 0 12px; padding-top: 8px }
+    .tools { margin-left: auto }
+    nav { order: 1; width: 100%; margin: 0 }
+    ul { justify-content: space-between }
+    ul a { font-size: 15px }
+  }
 </style>

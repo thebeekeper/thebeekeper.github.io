@@ -1,0 +1,119 @@
+---
+// One line drawing per project, 320 x 200. Drawn only from what the project text says.
+// Ink lines, one accent (--c). `.fl` lines are signal paths: they flow on hover and on the project page.
+interface Props { id: string; label?: string }
+const { id, label } = Astro.props;
+const n = (k: number) => Array.from({ length: k }, (_, i) => i);
+---
+<svg class="art" viewBox="0 0 320 200" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
+  {id === 'driver-interface-node' && <>
+    {/* CAN pair along the bottom */}
+    <path d="M16 170H304M16 180H304" />
+    <path class="fl" d="M160 138V170" /><path class="fl" d="M160 170H304" />
+    <text x="20" y="162">CAN</text>
+    {/* pedal */}
+    <path d="M22 92H66M30 92L58 48" /><path class="b" d="M50 42L68 54" /><circle cx="30" cy="92" r="4" class="f" />
+    <path class="fl" d="M66 78H112" />
+    {/* buttons */}
+    {n(3).map(i => <circle cx={28 + i * 18} cy="126" r="6" class="f" />)}
+    <path class="fl" d="M72 126H112" />
+    {/* board */}
+    <rect x="112" y="60" width="96" height="78" rx="4" class="s" />
+    {[[119, 67], [201, 67], [119, 131], [201, 131]].map(([x, y]) => <circle cx={x} cy={y} r="2.5" class="f" />)}
+    {n(5).map(i => <path d={`M${148 + i * 6} 76V122M137 ${87 + i * 6}H183`} />)}
+    <rect x="142" y="81" width="36" height="36" rx="2" class="a" /><text x="160" y="102" text-anchor="middle" class="on">STM32</text>
+    {/* phone */}
+    <path class="fl" d="M208 98H252" /><rect x="226" y="93" width="12" height="10" rx="3" class="f" />
+    <rect x="252" y="50" width="46" height="88" rx="7" class="f" /><path d="M270 57H280" /><path class="af" d="M269 84L285 94L269 104Z" />
+    <text x="232" y="86" text-anchor="middle">USB-C</text>
+  </>}
+
+  {id === 'x72-processor' && <>
+    {n(8).map(i => <path d={`M${54 + i * 13} 28V172M${28} ${54 + i * 13}H172`} />)}
+    <rect x="38" y="38" width="124" height="124" rx="4" class="s" />
+    {/* registers, ALU, write-back loop */}
+    {n(4).map(i => <rect x="52" y={64 + i * 17} width="28" height="13" class="f" />)}
+    <path class="fl" d="M80 76H108M80 122H108" />
+    <path class="a" d="M108 62L142 82V116L108 136V108L116 99L108 90Z" /><text x="129" y="102" text-anchor="middle" class="on">ALU</text>
+    <path class="fl" d="M142 99H152V150H46V96H52" />
+    {/* seven-segment pair and switches */}
+    <path class="fl" d="M172 80H198" />
+    <rect x="198" y="46" width="92" height="66" rx="3" class="f" />
+    <path class="seg" d="M214 58H236M238 60V77M238 81V98" /><path class="seg off" d="M212 60V77M214 79H236M212 81V98M214 100H236" />
+    <path class="seg" d="M252 58H274M276 60V77M254 79H274M252 81V98M254 100H276" /><path class="seg off" d="M252 60V77M276 81V98" />
+    {n(8).map(i => <><rect x={199 + i * 12} y="130" width="7" height="22" rx="1" class="f" /><rect x={200.5 + i * 12} y={[0, 3, 4, 6].includes(i) ? 132 : 142} width="4" height="8" class="k" /></>)}
+  </>}
+
+  {id === 'gesture-rover' && <>
+    <path d="M12 164H308" />
+    {/* hand */}
+    <g transform="translate(20 34)"><path class="f" d="M10 58V22a5 5 0 0 1 10 0V8a5 5 0 0 1 10 0V5a5 5 0 0 1 10 0V12a5 5 0 0 1 10 0V48a22 22 0 0 1-22 22H26A16 16 0 0 1 12 62L0 44a5 5 0 0 1 8-6L10 42Z" /><path d="M20 22V40M30 8V38M40 12V38" /></g>
+    <path class="fl" d="M80 62Q100 62 110 82" />
+    {/* lidar fan */}
+    <path class="tint" d="M144 88L262 58V130Z" />
+    <path class="fl" d="M144 88L262 58M144 88L268 82M144 88L268 106M144 88L262 130" />
+    {/* rover */}
+    <rect x="86" y="124" width="112" height="40" rx="20" class="s" />
+    {n(4).map(i => <circle cx={107 + i * 23.5} cy="144" r="8" class="f" />)}
+    <path class="f" d="M100 124V104H172L186 124Z" /><rect x="128" y="94" width="30" height="10" class="f" /><rect x="132" y="78" width="22" height="16" rx="3" class="a" />
+    {/* obstacle */}
+    <rect x="266" y="112" width="36" height="52" class="s" /><path d="M266 112L302 164M302 112L266 164" />
+  </>}
+
+  {id === 'esp32-sd-board' && <>
+    <rect x="18" y="26" width="284" height="148" rx="6" />
+    {[[28, 36], [292, 36], [28, 164], [292, 164]].map(([x, y]) => <circle cx={x} cy={y} r="4" class="f" />)}
+    {/* module with meander antenna */}
+    <rect x="44" y="44" width="78" height="112" rx="3" class="s" />
+    <path d="M52 64V52H60V62H68V52H76V62H84V52H92V62H100V52H114V64" />
+    <rect x="52" y="74" width="62" height="72" rx="2" class="f" /><text x="83" y="108" text-anchor="middle">ESP32</text><text x="83" y="120" text-anchor="middle">S3</text>
+    {/* four data lines, an ESD part on each */}
+    {n(4).map(i => <><path class="fl" d={`M122 ${82 + i * 18}H214`} /><rect x={150 + (i % 2) * 22} y={77 + i * 18} width="14" height="10" rx="1" class="a" /></>)}
+    {/* card */}
+    <path class="f" d="M206 56H262L284 78V148a4 4 0 0 1-4 4H210a4 4 0 0 1-4-4Z" />
+    {n(4).map(i => <rect x="214" y={77 + i * 18} width="20" height="10" class="k" />)}
+    <text x="258" y="122" text-anchor="middle">SD</text>
+  </>}
+
+  {id === '3s-battery-pack' && <>
+    {/* balance leads: one per node of the 3S string */}
+    <path class="fl" d="M204 40V28H238V84H262" /><path class="fl" d="M174 162V176H238V96H262" />
+    <path class="fl" d="M114 34V16H249V108H262" /><path class="fl" d="M84 158V186H249V120H262" />
+    {n(3).map(i => <><rect x={74 + i * 60} y={i === 1 ? 152 : 40} width="20" height="8" class="k" /><rect x={60 + i * 60} y="48" width="48" height="104" rx="5" class="s" />
+      <rect x={60 + i * 60} y={i === 1 ? 124 : 60} width="48" height="16" class="a nl" />
+      <path d={`M${78 + i * 60} ${i === 1 ? 110 : 90}h12m-6 -6v12`} /></>)}
+    {/* nickel strips: 1-2 on top, 2-3 underneath */}
+    <rect x="72" y="33" width="84" height="7" class="f" /><rect x="132" y="160" width="84" height="7" class="f" />
+    <rect x="262" y="74" width="26" height="56" rx="2" class="f" />{n(4).map(i => <rect x="270" y={81 + i * 12} width="10" height="6" class="k" />)}
+  </>}
+
+  {id === 'phonecam' && <>
+    <path class="fl" d="M66 160V172Q66 184 84 184H214Q230 184 230 172V152" />
+    <rect x="34" y="28" width="64" height="132" rx="11" class="s" />
+    <rect x="42" y="36" width="34" height="34" rx="8" class="f" /><circle cx="52" cy="46" r="6" class="a" /><circle cx="66" cy="60" r="6" class="a" /><circle cx="67" cy="45" r="2" class="k" />
+    <rect x="152" y="32" width="146" height="102" rx="4" class="f" /><path d="M200 152H262M218 134V152M244 134V152" />
+    <path d="M166 58V46H178M272 46H284V58M284 108V120H272M178 120H166V108" />
+    <circle cx="225" cy="74" r="13" class="s" /><path class="s" d="M197 120Q197 94 225 94T253 120Z" />
+    <circle cx="176" cy="56" r="0" /><circle cx="268" cy="58" r="4" class="rec" />
+  </>}
+</svg>
+<style>
+  .art { width: 100%; height: auto; fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round }
+  .art :global(*) { vector-effect: non-scaling-stroke }
+  .f { fill: var(--bg) }
+  .s { fill: var(--surface) }
+  .k { fill: var(--ink); stroke: none }
+  .a { fill: var(--c); stroke: var(--ink) }
+  .af { fill: var(--c); stroke: none }
+  .nl { stroke: none }
+  .b { stroke-width: 4 }
+  .tint { fill: var(--c); fill-opacity: .13; stroke: none }
+  .fl { stroke: var(--c); stroke-width: 2.2; stroke-dasharray: 6 5 }
+  .seg { stroke: var(--c); stroke-width: 4 }
+  .seg.off { stroke: var(--line) }
+  .rec { fill: var(--pw); stroke: none }
+  text { fill: var(--mute); stroke: none; font: 600 9px var(--mono) }
+  .on { fill: #111 }
+  @keyframes flow { to { stroke-dashoffset: -22 } }
+  :global(a:hover) > .tile .fl, :global(.live) .fl { animation: flow .9s linear infinite }
+</style>

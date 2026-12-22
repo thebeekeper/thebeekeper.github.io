@@ -1,0 +1,60 @@
+---
+// Teams and lab log as one timing diagram: a lane goes high while it is active, numbers mark events.
+import { LANES, EVENTS, url } from '../lib/site';
+import Placeholder from './Placeholder.astro';
+const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+// x runs 0-120 (ten units a month); y 4 is high, 24 is low.
+const wave = (a: number, b: number) => `M0 24H${a * 10}L${a * 10 + 1.5} 4H${b < 12 ? b * 10 : 120}${b < 12 ? `L${b * 10 + 1.5} 24H120` : ''}`;
+---
+<div class="tl">
+  <div class="axis" aria-hidden="true"><span>2026</span><div>{months.map(m => <span><b>{m[0]}</b><em>{m.slice(1)}</em></span>)}</div></div>
+  {LANES.map((l, li) => (
+    <div class="lane">
+      <div class="who"><h3>{l.name}</h3>{l.role && <p>{l.role}</p>}{l.tags.length > 0 && <ul>{l.tags.map(t => <li>{t}</li>)}</ul>}</div>
+      {l.placeholder ? <Placeholder>Add role and dates</Placeholder> : <div class="sigl">
+        <svg viewBox="0 0 120 28" preserveAspectRatio="none" aria-hidden="true">
+          {l.from !== undefined && l.to !== undefined
+            ? <><path class="fill" d={`${wave(l.from, l.to)}${l.to < 12 ? '' : 'V24'}H0Z`} /><path d={wave(l.from, l.to)} /></>
+            : <path d="M0 24H120" />}
+        </svg>
+        {EVENTS.map((e, i) => e.lane === li && <span class="dot" style={`left:${e.at / 12 * 100}%;--c:var(--${e.f})`} aria-hidden="true">{i + 1}</span>)}
+      </div>}
+    </div>
+  ))}
+</div>
+<ol class="ev">
+  {EVENTS.map((e, i) => (
+    <li style={`--c:var(--${e.f})`}><span class="dot" aria-hidden="true">{i + 1}</span><div><time>{e.when}</time>{e.to ? <a href={url(`/work/${e.to}/`)}>{e.t}</a> : <span>{e.t}</span>}</div></li>
+  ))}
+</ol>
+<style>
+  .tl { border: 1px solid var(--line); padding: 14px 18px 8px }
+  .axis, .lane { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 0 20px }
+  .axis > div { display: grid; grid-template-columns: repeat(12, 1fr); font: 12px var(--mono); color: var(--faint) }
+  .axis > span { font: 600 12px var(--mono) }
+  .axis b { font-weight: 400 } .axis em { font-style: normal }
+  .lane { align-items: center; border-top: 1px solid var(--line); padding: 14px 0 }
+  .axis + .lane { margin-top: 8px }
+  h3 { font-size: 16.5px }
+  .who p { margin: 2px 0 0; font-size: 13.5px; line-height: 1.35; color: var(--mute) }
+  .who ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0 0; padding: 0 }
+  .who li { font-size: 12px; line-height: 20px; padding: 0 7px; background: var(--surface) }
+  .sigl { position: relative; height: 56px; background: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px calc(100% / 12)) }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--ink); stroke-width: 2 }
+  svg path { vector-effect: non-scaling-stroke }
+  .fill { fill: var(--surface); stroke: none }
+  .dot { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font: 600 12px var(--mono); background: var(--bg); border: 2px solid var(--c); color: var(--ink) }
+  .sigl .dot { position: absolute; top: 50%; translate: -50% -50% }
+  .ev { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px }
+  .ev li { display: flex; gap: 10px }
+  .ev div { font-size: 15px; line-height: 1.35 }
+  time { display: block; font: 12px/24px var(--mono); color: var(--faint) }
+  .ev a { font-weight: 600; text-decoration-color: var(--c); text-decoration-thickness: 2px }
+  @media (max-width: 900px) { .ev { grid-template-columns: 1fr } .ev li { align-items: center } .ev div { display: flex; flex-wrap: wrap; gap: 0 12px } }
+  @media (max-width: 760px) {
+    .tl { padding: 12px 12px 4px }
+    .axis, .lane { grid-template-columns: 1fr; gap: 10px }
+    .axis em { display: none }
+    .sigl .dot { width: 20px; height: 20px; font-size: 10.5px }
+  }
+</style>

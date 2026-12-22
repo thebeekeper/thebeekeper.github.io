@@ -1,36 +1,25 @@
 ---
 import Base from '../layouts/Base.astro';
-import Chips from '../components/Chips.astro';
-import Scope from '../components/Scope.astro';
 import Foc from '../components/Foc.astro';
 import { COLOURS } from '../lib/bands';
-import { FIELDS } from '../lib/site';
 // Digit colours that double as field colours on this site.
 const digitField: Record<string, string> = { brown: 'pc', red: 'pw', orange: 'em', yellow: 'dg', green: 'rf', blue: 'rb', violet: 'sw' };
 const swatch: Record<string, string> = { black: '#111', grey: '#8a8f96', white: '#f4f4f4', gold: '#c9a24a', silver: '#b8bec6' };
 ---
-<Base title="Craft — Anas Tamer" description="Small experiments: a dot-matrix scope, an FOC vector widget, a resistor band reader and a terminal.">
+<Base title="Demos — Anas Tamer" description="Small live demos: an FOC vector widget, a resistor band reader and a terminal.">
   <div class="wrap craft">
-    <h1 class="dh"><span class="no">A</span>Appendix: Craft</h1>
-    <p class="lede">Small experiments from building this site. Each one is live.</p>
+    <h1 class="dh">Demos</h1>
 
     <div class="grid">
-      <section class="tile wide" aria-labelledby="c1">
-        <div class="hd"><h2 id="c1">Field scope</h2><span class="cap">Dec 2026</span></div>
-        <p class="note">The home page figure on its own: a dot grid where the trace lights the dots. Pick a field.</p>
-        <Chips label="Pick a field for the scope" />
-        <div class="mt"><Scope height="220px" /></div>
-      </section>
-
-      <section class="tile" aria-labelledby="c2">
-        <div class="hd"><h2 id="c2">FOC space vector</h2><span class="cap">Dec 2026</span></div>
-        <p class="note">Drag the rotor angle. Three AC currents become two steady numbers.</p>
+      <section class="tile wide" aria-labelledby="c2">
+        <div class="hd"><h2 id="c2">FOC space vector</h2></div>
+        <p class="note">Drag the slider. Three AC currents become two steady numbers.</p>
         <Foc />
       </section>
 
       <section class="tile" aria-labelledby="c3">
-        <div class="hd"><h2 id="c3">Band reader</h2><span class="cap">Dec 2026</span></div>
-        <p class="note">Type a resistor value. The digit colours are the same ones this site uses for fields.</p>
+        <div class="hd"><h2 id="c3">Band reader</h2></div>
+        <p class="note">Type a resistor value, get its colour bands.</p>
         <form class="br" onsubmit="return false">
           <label for="ohms" class="cap">Value</label>
           <input id="ohms" class="mono" value="4k7" autocomplete="off" spellcheck="false" />
@@ -41,12 +30,12 @@ const swatch: Record<string, string> = { black: '#111', grey: '#8a8f96', white: 
           {[0, 1, 2, 3].map(i => <rect class="b" x={[95, 120, 145, 195][i]} y="12" width="12" height="36" />)}
         </svg>
         <p id="bandtxt" class="mono out" aria-live="polite"></p>
-        <script type="application/json" id="band-data" set:html={JSON.stringify({ digitField, swatch, names: Object.fromEntries(Object.entries(FIELDS).map(([k, v]) => [k, v.n])) })} />
+        <script type="application/json" id="band-data" set:html={JSON.stringify({ digitField, swatch })} />
       </section>
 
       <section class="tile" aria-labelledby="c4">
-        <div class="hd"><h2 id="c4">Terminal layer</h2><span class="cap">Dec 2026</span></div>
-        <p class="note">A terminal that drops over any page. Press <kbd class="mono">`</kbd> or Ctrl/⌘ K, or the button.</p>
+        <div class="hd"><h2 id="c4">Terminal layer</h2></div>
+        <p class="note">Browse the site by typing. Press <kbd class="mono">`</kbd> on any page.</p>
         <pre class="mono demo" aria-hidden="true">anas@kl:~$ ls projects dg
   x72-processor   dg  Done
 anas@kl:~$ filter rb</pre>
@@ -58,18 +47,17 @@ anas@kl:~$ filter rb</pre>
 
 <style>
   .craft { padding-block: clamp(40px, 6vw, 80px) }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; margin-top: 40px }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px }
   .tile { border: 1px solid var(--line); background: var(--bg); padding: 20px; display: flex; flex-direction: column; gap: 12px }
   .wide { grid-column: 1 / -1 }
   .hd { display: flex; justify-content: space-between; align-items: baseline; gap: 12px }
-  h2 { font-size: 18px; font-weight: 700; font-stretch: 108% }
+  h2 { font-size: 22px; font-weight: 700; font-stretch: 108% }
   .note { margin: 0; color: var(--mute); font-size: 15px }
-  .mt { margin-top: 12px }
   .tile :global(.foc) { padding: 0 }
   .br { display: flex; align-items: center; gap: 12px }
   .br input { font-size: 18px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); background: var(--bg); width: 10ch }
   .res { width: 100%; max-width: 360px }
-  .out { margin: 0; font-size: 13px; color: var(--mute); min-height: 3em }
+  .out { margin: 0; font-size: 13px; color: var(--mute); min-height: 1.5em }
   .demo { margin: 0; padding: 12px; background: var(--bg); border: 1px solid var(--line); font-size: 13px; overflow-x: auto; color: var(--mute) }
   kbd { border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; font-size: 12px }
   .term-open { align-self: start; margin-top: auto }
@@ -80,13 +68,12 @@ anas@kl:~$ filter rb</pre>
   const input = document.querySelector<HTMLInputElement>('#ohms')!;
   const out = document.querySelector('#bandtxt')!;
   const rects = [...document.querySelectorAll<SVGRectElement>('.res .b')];
-  const { digitField, swatch, names } = JSON.parse(document.getElementById('band-data')!.textContent!);
+  const { digitField, swatch } = JSON.parse(document.getElementById('band-data')!.textContent!);
   const update = () => {
     const v = parseOhms(input.value), b = v && bandsFor(v);
     if (!b) { out.textContent = 'Try 4k7, 220, 10R or 1M.'; rects.forEach(r => r.setAttribute('fill', 'transparent')); return; }
     b.forEach((c, i) => rects[i].setAttribute('fill', digitField[c] ? `var(--${digitField[c]})` : swatch[c]));
-    const fields = b.slice(0, 2).map(c => digitField[c] && names[digitField[c]]).filter(Boolean);
-    out.textContent = `${b.join(' · ')} (±5%)` + (fields.length ? `\nOn this site: ${fields.join(' + ')}` : '');
+    out.textContent = `${b.join(' · ')} (±5%)`;
   };
   input.addEventListener('input', update); update();
 </script>

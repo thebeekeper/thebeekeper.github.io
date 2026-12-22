@@ -1,17 +1,19 @@
 ---
-interface Props { height?: string }
-const { height = 'clamp(200px, 30vh, 320px)' } = Astro.props;
+// Dot-matrix scope, the screen inside the chip. Sized by its parent.
 ---
-<figure class="fig scope" data-scope>
-  <div class="frame">
-    <span class="tag ch">CH1 · Power</span>
-    <span class="tag r rd" aria-hidden="true">Illustration, not a measurement</span>
-    <canvas role="img" aria-label="Dot-matrix trace: Three-phase motor currents" style={`height:${height}`}></canvas>
-  </div>
-  <figcaption><b>Figure 1.</b> One signal, many domains: <span class="sig">Three-phase motor currents, power</span></figcaption>
-</figure>
+<div class="scope" data-scope>
+  <p class="top"><b class="ch">CH1 · Power</b><span class="sig">Three-phase motor currents</span></p>
+  <div class="screen"><canvas role="img" aria-label="Dot-matrix trace: Three-phase motor currents"></canvas></div>
+  <p class="rd" aria-hidden="true">Illustration, not a measurement</p>
+</div>
 <style>
-  canvas { width: 100%; display: block; cursor: crosshair }
-  .rd { font-variant-numeric: tabular-nums }
+  .scope { display: flex; flex-direction: column; height: 100%; font: 11.5px/1.4 var(--mono); color: var(--faint) }
+  p { margin: 0 }
+  .top { display: flex; justify-content: space-between; gap: 2px 12px; flex-wrap: wrap }
+  .ch { color: var(--ink); font-weight: 500 }
+  .screen { position: relative; flex: 1; min-height: 120px; margin-block: 8px }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair }
+  .rd { text-align: right; white-space: pre; font-variant-numeric: tabular-nums }
+  @media (max-width: 640px) { .rd, .sig { display: none } }
 </style>
 <script>import '../scripts/scope';</script>

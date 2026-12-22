@@ -27,6 +27,18 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   }
 }
 
+// Menu: underline the section you are looking at.
+const spied = [...document.querySelectorAll<HTMLAnchorElement>('.nav nav a[href*="#"]')]
+  .map(a => ({ a, el: document.getElementById(a.hash.slice(1)) })).filter(s => s.el);
+if (spied.length) {
+  const spy = () => {
+    const end = innerHeight + scrollY >= root.scrollHeight - 4;
+    const now = end ? spied.at(-1) : spied.findLast(s => s.el!.getBoundingClientRect().top < innerHeight * .45);
+    for (const s of spied) s === now ? s.a.setAttribute('aria-current', 'true') : s.a.removeAttribute('aria-current');
+  };
+  addEventListener('scroll', spy, { passive: true }); addEventListener('resize', spy); spy();
+}
+
 const clock = document.querySelector<HTMLTimeElement>('.clock');
 if (clock) {
   const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kuala_Lumpur', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });

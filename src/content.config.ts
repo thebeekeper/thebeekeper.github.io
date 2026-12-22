@@ -15,6 +15,9 @@ const projects = defineCollection({
     context: z.string(),
     summary: z.string(),
     specs: z.array(z.string()),
+    why: z.string(), // one or two short sentences
+    did: z.array(z.string()), // 2-4 short points
+    broke: z.array(z.string()).optional(), // shown once filled in
     // Hyperion work: photos or renders only, never schematics or design files.
     team: z.literal('hyperion').optional(),
   }),

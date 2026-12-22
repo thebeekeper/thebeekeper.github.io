@@ -18,7 +18,7 @@ const HKEY = 'term-history';
 let hist: string[] = JSON.parse(localStorage.getItem('term-history') ?? '[]');
 let hi = hist.length;
 
-const pages = ['home', 'craft', 'teams', 'log', 'contact', 'v0.1'];
+const pages = ['home', 'projects', 'timeline', 'demos', 'contact'];
 const themes = ['light', 'dark', 'system', 'phosphor'];
 const fieldKeys = ['all', ...Object.keys(data.fields)];
 const fieldArg = (a = '') => {
@@ -45,7 +45,7 @@ const CMDS: Record<string, (args: string[]) => void> = {
   help: () => print(`<span class="help">${HELP.map(([c, d]) => `<span class="acc">${esc(c)}</span><span class="dim">${esc(d)}</span>`).join('')}</span><span class="dim">Tab completes. Up and down walk history.</span>`),
   whoami: () => print('Anas Tamer. Second-year electrical engineering student at Monash University Malaysia. Generalist: power electronics and motor control, embedded/CAN, digital design (FPGA), RF, robotics and sensing, PCB design, plus software tools.'),
   ls: ([what, f]) => {
-    if (!what) return print('projects/  craft/  teams  log  contact  cv.pdf <span class="dim">(not added yet)</span>');
+    if (!what) return print('projects/  timeline  demos/  contact  cv.pdf <span class="dim">(not added yet)</span>');
     if (what !== 'projects') return print(`ls: ${esc(what)}: no such directory. Try <span class="acc">ls projects</span>`);
     const k = f && fieldArg(f);
     if (f && !k) return print(`ls: unknown field '${esc(f)}'. Fields: ${fieldList()}`);
@@ -56,14 +56,14 @@ const CMDS: Record<string, (args: string[]) => void> = {
     if (!a) return print('usage: open &lt;project|page&gt;. Try <span class="acc">ls projects</span>');
     const p = data.projects.find(p => p.id === a) ?? data.projects.find(p => p.id.startsWith(a));
     if (p) { print(`opening ${esc(p.t)}…`); return go(`/work/${p.id}/`); }
-    const routes: Record<string, string> = { home: '/', craft: '/craft/', teams: '/#teams', log: '/#log', contact: '#contact', 'v0.1': '/v0.1/' };
+    const routes: Record<string, string> = { home: '/', projects: '/#projects', timeline: '/#timeline', demos: '/craft/', contact: '#contact' };
     if (a in routes) { dlg.close(); return a === 'contact' ? document.getElementById('contact')?.scrollIntoView() : go(routes[a]); }
     print(`open: '${esc(a)}' not found. Try <span class="acc">ls projects</span>`);
   },
   filter: ([a]) => {
     const k = fieldArg(a);
     if (!k) return print(`usage: filter &lt;field&gt;. Fields: ${fieldList()}`);
-    if (!onHome()) return go(`/?field=${k}#work`);
+    if (!onHome()) return go(`/?field=${k}#projects`);
     setField(k as FieldKey);
     print(`filter set to <span class="acc">${k === 'all' ? 'all fields' : esc(data.fields[k])}</span>. The scope and the work list follow it.`);
   },

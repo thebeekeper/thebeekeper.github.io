@@ -27,6 +27,8 @@ const termData = {
   <meta name="description" content={description} />
   <meta name="theme-color" content="#e4e3dd" />
   <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+  {/* Inline so the page animation is switched on before the stylesheet arrives. */}
+  <style is:inline>@media not (prefers-reduced-motion: reduce) { @view-transition { navigation: auto } }</style>
   <script is:inline>
     (function () {
       var d = document.documentElement;

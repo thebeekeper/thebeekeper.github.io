@@ -1,4 +1,4 @@
-// Fig. 1: dot-matrix oscilloscope. Lit dots on a faint grid; morphs between fields.
+// Dot-matrix oscilloscope. Lit dots on a faint grid; morphs between fields.
 import { WAVES } from '../lib/waves';
 import { FIELDS, FIELD_KEYS, type Field } from '../lib/site';
 import { getField } from './field';
@@ -29,7 +29,7 @@ for (const fig of document.querySelectorAll<HTMLElement>('[data-scope]')) {
     cx.setTransform(dpr, 0, 0, dpr, 0, 0); paintGrid(); draw(0);
   };
   const setLabel = (k: Field) => {
-    label.textContent = `${FIELDS[k].sig}, ${FIELDS[k].n.toLowerCase()}`;
+    label.textContent = FIELDS[k].sig;
     chTag.textContent = `CH1 · ${FIELDS[k].n}`;
     cv.setAttribute('aria-label', `Dot-matrix trace: ${FIELDS[k].sig}`);
   };
@@ -40,7 +40,7 @@ for (const fig of document.querySelectorAll<HTMLElement>('[data-scope]')) {
 
   function draw(t: number) {
     if (!W || !gridImg) return;
-    const f = getField();
+    const f = (document.documentElement.dataset.peek as Field | undefined) ?? getField();
     if (f === 'all' && !reduced) { const i = Math.floor(t / 4) % FIELD_KEYS.length; if (i !== cycle) { cycle = i; show(FIELD_KEYS[i], t * 1000); } }
     else if (f !== 'all') show(f, t * 1000);
     cx.clearRect(0, 0, W, H);
@@ -81,6 +81,7 @@ for (const fig of document.querySelectorAll<HTMLElement>('[data-scope]')) {
   document.addEventListener('themechange', () => requestAnimationFrame(resize));
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => requestAnimationFrame(resize));
   document.addEventListener('fieldchange', () => { cycle = -1; if (reduced) draw(0); });
+  document.addEventListener('peek', () => { cycle = -1; if (reduced) draw(0); });
   setLabel(shown);
   cv.addEventListener('pointermove', e => { const b = cv.getBoundingClientRect(); cur = Math.min(1, Math.max(0, (e.clientX - b.left) / b.width)); if (reduced) draw(lastT); });
   cv.addEventListener('pointerleave', () => { cur = -1; rd.textContent = RD; if (reduced) draw(lastT); });

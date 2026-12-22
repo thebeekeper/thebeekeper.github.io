@@ -1,0 +1,71 @@
+---
+// The project filter, drawn as an 8-pin chip: seven fields (pin number = resistor colour digit) and "All".
+import { FIELDS, FIELD_KEYS } from '../lib/site';
+import Scope from './Scope.astro';
+interface Props { counts: Record<string, number> }
+const { counts } = Astro.props;
+const pins = [...FIELD_KEYS.map((k, i) => ({ k: k as string, n: FIELDS[k].n as string, no: i + 1 })), { k: 'all', n: 'All', no: 8 }];
+const sides = [['l', pins.slice(0, 4)], ['r', pins.slice(4).reverse()]] as const; // numbered down the left, up the right, like a real package
+---
+<div class="ic" role="group" aria-label="Filter projects by field">
+  <div class="body"><Scope /></div>
+  {sides.map(([side, ps]) => (
+    <ul class={side}>
+      {ps.map(({ k, n, no }) => (
+        <li><button type="button" data-chip={k} aria-pressed={String(k === 'all')} style={`--c:var(--${k === 'all' ? 'ink' : k})`}>
+          <i aria-hidden="true">{no}</i><span class="t">{n}</span><span class="ct">{counts[k] || 'soon'}</span>
+        </button></li>
+      ))}
+    </ul>
+  ))}
+</div>
+<style>
+  .ic { display: grid; grid-template: 'l body r' / 160px minmax(0, 1fr) 160px }
+  ul { list-style: none; margin: 0; padding: 20px 0; display: grid; grid-auto-rows: 1fr }
+  .l { grid-area: l } .r { grid-area: r }
+  li { display: grid }
+  button { display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 0; border: 0; background: none; cursor: pointer; font-size: 18px; font-weight: 600 }
+  .l button { flex-direction: row-reverse }
+  .ct { font: 12px var(--mono); color: var(--faint) }
+  /* metal lead */
+  i { flex: none; width: 38px; height: 22px; display: grid; place-items: center; font: 500 11px var(--mono); color: #111; border: 1px solid light-dark(#8d9095, #6d7278); background: linear-gradient(#eceded, #b4b7bb) }
+  .l i { border-right: 0; border-left: 6px solid var(--c) }
+  .r i { border-left: 0; border-right: 6px solid var(--c) }
+  .t { border-block: 3px solid transparent }
+  button:hover .t { border-bottom-color: var(--line) }
+  button[aria-pressed=true] .t { border-bottom-color: var(--c) }
+  button:hover i, button[aria-pressed=true] i { background: color-mix(in srgb, var(--c) 45%, #fff) }
+  /* package */
+  .body { grid-area: body; color-scheme: dark; position: relative; background: #17191c; border-radius: 7px; padding: 34px 22px 14px; box-shadow: inset 0 0 0 1px #33373d }
+  .body::before { content: ''; position: absolute; top: 0; left: 50%; width: 44px; height: 20px; margin-left: -22px; background: var(--bg); border-radius: 0 0 22px 22px }
+  :global(:root:not([data-theme=dark])) .body::before { color-scheme: light }
+  .body::after { content: ''; position: absolute; left: 14px; top: 14px; width: 9px; height: 9px; border-radius: 50%; background: #3b4047 }
+  @media (max-width: 760px) {
+    .ic { grid-template-columns: 96px minmax(0, 1fr) 96px }
+    button { font-size: 13.5px; gap: 6px; min-height: 52px }
+    i { width: 22px; font-size: 10px }
+    .ct { display: none }
+    .body { padding: 32px 10px 10px }
+  }
+  @media (max-width: 380px) { .ic { grid-template-columns: 92px minmax(0, 1fr) 92px } button { font-size: 12.5px } }
+</style>
+<script>
+  import '../scripts/field';
+  // Hover or focus previews a field on the scope; a click filters the projects below (see field.ts).
+  const root = document.documentElement, ic = document.querySelector<HTMLElement>('.ic')!;
+  const peek = (k?: string) => {
+    if (root.dataset.peek === k) return;
+    k ? root.dataset.peek = k : delete root.dataset.peek;
+    document.dispatchEvent(new Event('peek'));
+  };
+  for (const b of ic.querySelectorAll<HTMLElement>('[data-chip]')) {
+    // pointermove, not pointerenter: a pin that scrolls under a still pointer should not take over the scope.
+    b.addEventListener('pointermove', () => peek(b.dataset.chip)); b.addEventListener('pointerleave', () => peek());
+    b.addEventListener('focus', () => peek(b.dataset.chip)); b.addEventListener('blur', () => peek());
+    b.addEventListener('click', () => {
+      peek();
+      // On short screens the result would be below the fold.
+      if (ic.getBoundingClientRect().bottom > innerHeight * .65) ic.closest('section')!.scrollIntoView();
+    });
+  }
+</script>

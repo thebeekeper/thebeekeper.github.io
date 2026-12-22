@@ -18,29 +18,21 @@ export const LINKS = {
   email: '', // PLACEHOLDER: set the address to show the click-to-copy email
 };
 
-export const TEAMS = [
-  {
-    name: 'Hyperion Racing', when: 'Shell Eco-marathon, since Jan 2026',
-    text: "Leadership role on the electrical side, running sub-teams that build the car's boards and electronics. Competing at Shell Eco-marathon Europe in Poland.",
-    items: ["Driver Interface Node: the car's CAN driver-input board", 'Traction inverter research: FOC, current sensing, motor selection with sponsor maxon', 'Team-wide connector standard (Qwiic pin order) across every board', 'Soldering and desoldering workshop (Dec 2026)'],
-  },
-  {
-    name: 'Autonomy and sensing team', when: 'Nov 2026',
-    text: 'Gesture-driven rover with lidar obstacle avoidance on ROS 2, heading for a Jetson Orin-based sensor stack (ZED X, Ouster OS1) on the team vehicle.',
-    items: ['Lidar processing and ROS 2 structure', '48 V to 12–19 V power for the ZED Box sensor stack'],
-  },
-  {
-    name: 'Research assistant', when: 'Add dates', placeholder: true,
-    text: 'Add your RA role here: lab or supervisor, the question you worked on, and one result.',
-    items: [],
-  },
+// Timeline lanes for 2026. from/to are months (0 = start of Jan, 12 = end of Dec); leave them out when there is no known period.
+export const LANES: { name: string; role: string; tags: string[]; from?: number; to?: number; placeholder?: boolean }[] = [
+  { name: 'Hyperion Racing', role: 'Leadership role, electrical side. Shell Eco-marathon Europe, Poland.', tags: ['Traction inverter research', 'Motor selection with maxon'], from: 0, to: 12 },
+  { name: 'Autonomy and sensing team', role: 'Gesture rover, then a Jetson Orin sensor stack.', tags: ['ROS 2 and lidar', '48 V to 12–19 V power'], from: 10, to: 11 },
+  { name: 'Own bench', role: 'Personal projects.', tags: [] },
+  { name: 'Research assistant', role: '', tags: [], placeholder: true }, // PLACEHOLDER: add role, tags and from/to, then drop `placeholder`
 ];
 
-export const LOG: [string, Field, string][] = [
-  ['Dec 2026', 'pc', 'Every Hyperion board now uses one JST pin order: GND, power, then signals.'],
-  ['24 Nov 2026', 'rb', 'Gesture rover demoed live. Lidar stop and avoid worked indoors.'],
-  ['Nov 2026', 'em', 'Pulled the horn off the Driver Interface Node so it stays outside the joulemeter.'],
-  ['Sep 2026', 'pc', 'SD board: 4-bit bus stable at 10 MHz after a reformat. CRC errors at 15 and 20 MHz.'],
+// Oldest first. `at` is the position in months, `lane` an index into LANES, `to` a project id.
+export const EVENTS: { when: string; at: number; lane: number; f: Field; t: string; to?: string }[] = [
+  { when: 'Sep', at: 8.5, lane: 2, f: 'pc', t: 'SD board: 4-bit bus stable at 10 MHz', to: 'esp32-sd-board' },
+  { when: 'Nov', at: 10.3, lane: 0, f: 'em', t: 'Horn moved outside the joulemeter', to: 'driver-interface-node' },
+  { when: '24 Nov', at: 10.77, lane: 1, f: 'rb', t: 'Gesture rover demoed live', to: 'gesture-rover' },
+  { when: 'Dec', at: 11.1, lane: 0, f: 'pw', t: 'Soldering and desoldering workshop' },
+  { when: 'Dec', at: 11.85, lane: 0, f: 'pc', t: 'One JST pin order on every Hyperion board' },
 ];
 
 export const url = (p: string) => (import.meta.env.BASE_URL.replace(/\/$/, '') + p) || '/';

@@ -28,7 +28,7 @@
 :root[data-theme=dark] { color-scheme: dark }
 
 *, *::before, *::after { box-sizing: border-box; min-width: 0 }
-html { scroll-padding-top: 80px; -webkit-text-size-adjust: 100% }
+html { scroll-padding-top: 76px; scroll-behavior: smooth; -webkit-text-size-adjust: 100% }
 body { margin: 0; background: var(--desk); color: var(--ink); font: 16px/1.55 var(--sans); overflow-x: clip }
 a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px }
 a:hover { text-decoration-color: var(--red) }
@@ -43,33 +43,25 @@ p { text-wrap: pretty }
 .sheet { max-width: var(--sheet); margin: 0 auto; background: var(--bg); border-inline: 1px solid var(--line); min-height: 100vh }
 .wrap { padding-inline: var(--pad) }
 .sec { padding-block: clamp(40px, 5vw, 64px) 0 }
+.sec, .foot { scroll-margin-top: -24px }
 .mono { font-family: var(--mono) }
 .cap { font-size: 13px; line-height: 18px; color: var(--faint) }
-.cap b { color: var(--ink); font-weight: 600 }
-.lede { color: var(--mute); margin: 6px 0 0; max-width: 64ch }
 .skip { position: absolute; left: 8px; top: -60px; z-index: 50; background: var(--ink); color: var(--bg); padding: 8px 14px }
 .skip:focus { top: 8px }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
 
 /* Numbered datasheet headings: "4 Builds". */
-.dh { display: flex; gap: .6em; align-items: baseline; font-size: clamp(20px, 2.2vw, 24px); line-height: 1.2; font-weight: 700; letter-spacing: -.005em; padding-bottom: 8px; border-bottom: 1px solid var(--ink); margin-bottom: 14px }
-.dh .no { color: var(--red); font-variant-numeric: tabular-nums }
-.dh.sm { font-size: 17px; border-bottom-color: var(--line) }
-
-/* Tables: grey header row, hairline rules. */
-.tbl { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.45 }
-.tbl caption { caption-side: top; text-align: left; font-weight: 700; font-size: 13.5px; padding-bottom: 6px }
-.tbl th { text-align: left; font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; background: var(--surface); border-block: 1px solid var(--ink); padding: 7px 10px; white-space: nowrap }
-.tbl td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: baseline }
-.tbl .num { font-family: var(--mono); font-size: 13px; white-space: nowrap }
+.dh { display: flex; gap: .5em; align-items: baseline; font-size: clamp(28px, 4vw, 44px); line-height: 1.05; font-weight: 800; letter-spacing: -.025em; padding-bottom: 12px; border-bottom: 2px solid var(--ink); margin-bottom: 20px }
+.dh .no { color: var(--red); font-size: .55em; letter-spacing: 0 }
+@media (max-width: 640px) { html { scroll-padding-top: 116px } }
 
 /* Resistor bands */
 .bands { display: inline-flex; gap: 2px; vertical-align: -2px }
 .bands i { width: 4px; height: 14px; background: var(--c) }
 
 /* Clearly marked placeholders */
-.ph { border: 1px dashed var(--faint); padding: 10px 12px; color: var(--mute); font-size: 14.5px }
-.ph::before { content: 'PLACEHOLDER'; display: block; font: 700 11px/16px var(--sans); letter-spacing: .08em; color: var(--red); margin-bottom: 2px }
+.ph { border: 1px dashed var(--faint); padding: 12px; color: var(--mute); font-size: 14px }
+.ph b { color: var(--red); margin-right: 6px }
 
 /* Buttons: square, printed. */
 .pill { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 14px; border: 1px solid var(--ink); background: var(--bg); text-decoration: none; cursor: pointer; font-size: 14px; font-weight: 600; transition: background .15s, color .15s }
@@ -78,33 +70,12 @@ p { text-wrap: pretty }
 .pill.pri:hover { background: var(--bg); color: var(--ink) }
 .pill[aria-disabled=true] { cursor: default; color: var(--mute); border-style: dashed; border-color: var(--faint); background: none; font-weight: 400 }
 
-/* Field selector: a row of tabs, pressed one is inverted. */
-.chips { display: flex; flex-wrap: wrap; border: 1px solid var(--ink); width: fit-content; max-width: 100% }
-.chip { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 12px; border: 0; border-right: 1px solid var(--line); background: transparent; cursor: pointer; font-size: 13.5px }
-.chip:last-child { border-right: 0 }
-.chip i { width: 4px; height: 14px; background: var(--c, var(--ink)) }
-.chip sup { font: 11px var(--mono); color: var(--faint) }
-.chip:hover { background: var(--surface) }
-.chip[aria-pressed=true] { background: var(--ink); color: var(--bg) }
-.chip[aria-pressed=true] sup { color: inherit }
-
-/* Figures: hairline frame, centred "Figure N." caption underneath. */
-.fig { margin: 0 }
-.frame { position: relative; border: 1px solid var(--line); background: var(--bg) }
-.frame > .tag { position: absolute; top: 6px; left: 8px; z-index: 1; font: 11px/16px var(--mono); color: var(--faint) }
-.frame > .tag.r { left: auto; right: 8px }
-.fig > figcaption { margin-top: 8px; text-align: center; font-size: 13.5px; color: var(--mute) }
-.fig > figcaption b { color: var(--ink) }
-.dotfig { width: 100%; height: auto }
-
-/* Page transitions: native cross-document view transitions, no JS. */
-@view-transition { navigation: auto }
+/* Page transitions: native cross-document view transitions, switched on in Base.astro. */
 ::view-transition-old(root) { animation: .25s var(--ease) both vt-out }
 ::view-transition-new(root) { animation: .45s var(--ease) both vt-in }
 @keyframes vt-out { to { opacity: 0 } }
 @keyframes vt-in { from { clip-path: inset(0 0 100% 0) } to { clip-path: inset(0) } }
 
 @media (prefers-reduced-motion: reduce) {
-  @view-transition { navigation: none }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important }
 }

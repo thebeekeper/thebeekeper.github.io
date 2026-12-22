@@ -1,47 +1,35 @@
 ---
 import { LINKS, url } from '../lib/site';
-const short = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '');
 ---
 <footer class="foot" id="contact">
   <div class="wrap">
-    <h2 class="big"><span class="no">7</span>Let's Work Together</h2>
-    <p class="lede">Open to internships, research roles and hardware side projects. The fastest way to reach me is LinkedIn.</p>
-    <table class="tbl order">
-      <caption>Table 4. Ordering information</caption>
-      <thead><tr><th scope="col">Channel</th><th scope="col">Address</th><th scope="col">Notes</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">LinkedIn</th><td><a href={LINKS.linkedin} data-magnetic>{short(LINKS.linkedin)} ↗</a></td><td class="pref">Preferred</td></tr>
-        <tr><th scope="row">GitHub</th><td><a href={LINKS.github} data-magnetic>{short(LINKS.github)} ↗</a></td><td></td></tr>
-        <tr><th scope="row">CV</th><td>{LINKS.cv ? <a href={url(LINKS.cv)}>PDF</a> : <span class="ph-in">Placeholder: CV PDF to add</span>}</td><td></td></tr>
-        <tr><th scope="row">Email</th><td>{LINKS.email
-          ? <button class="pill copy" type="button" data-copy={LINKS.email}><span class="mono">{LINKS.email}</span><span class="state" aria-live="polite">Copy</span></button>
-          : <span class="ph-in">Placeholder: address to add</span>}</td><td></td></tr>
-      </tbody>
-    </table>
+    <h2 class="dh">{Astro.url.pathname === url('/') && <span class="no">3</span>}Contact</h2>
+    <ul class="ways">
+      <li><a class="way pri" data-magnetic href={LINKS.linkedin}><b>LinkedIn ↗</b><span>Fastest way to reach me</span></a></li>
+      <li><a class="way" href={LINKS.github}><b>GitHub ↗</b><span>Code</span></a></li>
+      <li>{LINKS.cv ? <a class="way" href={url(LINKS.cv)}><b>CV ↓</b><span>PDF</span></a> : <div class="way todo"><b>CV</b><span>Placeholder, PDF to add</span></div>}</li>
+      <li>{LINKS.email
+        ? <button class="way" type="button" data-copy={LINKS.email}><b>Email</b><span class="state" aria-live="polite">Copy</span></button>
+        : <div class="way todo"><b>Email</b><span>Placeholder, address to add</span></div>}</li>
+    </ul>
   </div>
   <div class="wrap meta">
-    <span>Local time · Kuala Lumpur <b><time class="clock">--:--:--</time></b> GMT+8</span>
+    <span>Kuala Lumpur <time class="clock">--:--:--</time></span>
     <span class="hint">Press <kbd>`</kbd> for the terminal</span>
-    <span>DS-AT · Rev B · Dec 2026 · Supersedes <a href={url('/v0.1/')}>Rev A (v0.1)</a></span>
   </div>
 </footer>
 <style>
-  .foot { padding-top: clamp(48px, 7vw, 80px) }
-  .big { display: flex; gap: .45em; align-items: baseline; font-size: clamp(36px, 6vw, 72px); line-height: 1; font-weight: 800; letter-spacing: -.03em; padding-bottom: 12px; border-bottom: 2px solid var(--ink) }
-  .big .no { color: var(--red); font-size: .45em; letter-spacing: 0 }
-  .lede { margin-top: 14px }
-  .order { margin-top: 24px }
-  .order tbody th { text-transform: none; letter-spacing: 0; font-size: 14.5px; background: none; border-block: 0; border-bottom: 1px solid var(--line); width: 20%; padding-block: 10px }
-  .order td { padding-block: 10px }
-  .order a { font-weight: 600; display: inline-block }
-  .pref { color: var(--red); font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase }
-  .ph-in { color: var(--mute); border: 1px dashed var(--faint); padding: 2px 8px; font-size: 13.5px }
-  .copy { min-height: 32px; font-weight: 400 }
-  .copy .state { font: 12px var(--mono); color: var(--faint); min-width: 7ch; text-align: right }
-  .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: clamp(48px, 7vw, 80px); padding-block: 14px; border-top: 2px solid var(--ink); font-size: 12.5px; color: var(--faint) }
-  .meta b { color: var(--ink); font-weight: 600 }
+  .foot { padding-top: clamp(56px, 7vw, 88px) }
+  .ways { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 12px }
+  .way { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; width: 100%; height: 100%; padding: 16px; border: 1px solid var(--ink); background: none; text-align: left; text-decoration: none; cursor: pointer; transition: background .15s, color .15s }
+  .way b { font-size: 22px; line-height: 1.1 }
+  .way span { font-size: 14px; line-height: 1.3 }
+  .way.pri, .way:not(.todo):hover { background: var(--ink); color: var(--bg) }
+  .way.pri:hover { background: var(--red) }
+  .todo { cursor: default; border: 1px dashed var(--faint); color: var(--mute) }
+  .meta { display: flex; justify-content: space-between; gap: 8px 24px; margin-top: 40px; padding-block: 16px; font-size: 13.5px; color: var(--faint) }
+  .clock { font-variant-numeric: tabular-nums }
   kbd { font: 11px var(--mono); border: 1px solid var(--line); padding: 0 4px }
   @media (pointer: coarse) { .hint { display: none } }
-  .clock { font-variant-numeric: tabular-nums }
-  @media (max-width: 600px) { .order thead, .order td:last-child { display: none } .order tbody th { width: 30% } }
+  @media (max-width: 760px) { .ways { grid-template-columns: 1fr 1fr } }
 </style>
