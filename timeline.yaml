@@ -1,0 +1,73 @@
+# TIMELINE: everything in the site's Timeline section comes from this file.
+#
+# To change it: edit the text below and press "Commit changes". The site updates in about 2 minutes.
+#
+#  - To add something, copy a block that is already here and change the text. Keep the spacing the same.
+#  - Keep text inside "quotes".
+#  - Write dates as "24 Nov 2026", "Nov 2026" or "2026".
+#  - Lines that start with # are notes. They never show on the site.
+#  - If you make a mistake, the site stays as it was and GitHub shows what to fix.
+#    It counts from 0, so "milestones.2" means the third one.
+
+
+# ---------- MILESTONES ----------
+# The site sorts these by date, newest first.
+#   date, title   needed
+#   field         optional: PCB, Power, Embedded, Digital, RF, Robotics or Software (sets the colour)
+#   team          optional
+#   project       optional: a file name from src/content/projects, without .mdx. Adds its picture and a link.
+
+milestones:
+  - date: "Dec 2026"
+    title: "One JST pin order on every Hyperion board"
+    field: "PCB"
+    team: "Hyperion Racing"
+
+  - date: "Dec 2026"
+    title: "Soldering and desoldering workshop"
+    field: "Power"
+    team: "Hyperion Racing"
+
+  - date: "24 Nov 2026"
+    title: "Gesture rover demoed live"
+    field: "Robotics"
+    team: "Autonomy and sensing team"
+    project: "gesture-rover"
+
+  - date: "Nov 2026"
+    title: "Horn moved outside the joulemeter"
+    field: "Embedded"
+    team: "Hyperion Racing"
+    project: "driver-interface-node"
+
+  - date: "Sep 2026"
+    title: "SD board: 4-bit bus stable at 10 MHz"
+    field: "PCB"
+    team: "Own bench"
+    project: "esp32-sd-board"
+
+
+# ---------- ROLES ----------
+# These show in the order you write them.
+#   name          needed
+#   from          leave it out and the role shows as a placeholder
+#   to            "now" if you still do it. Leave it out for something that lasted one month.
+#   about, tags   optional
+
+roles:
+  - name: "Hyperion Racing"
+    from: "Jan 2026"
+    to: "now"
+    about: "Leadership role, electrical side. Shell Eco-marathon Europe, Poland."
+    tags:
+      - "Traction inverter research"
+      - "Motor selection with maxon"
+
+  - name: "Autonomy and sensing team"
+    from: "Nov 2026"
+    about: "Gesture rover, then a Jetson Orin sensor stack."
+    tags:
+      - "ROS 2 and lidar"
+      - "48 V to 12–19 V power"
+
+  - name: "Research assistant"

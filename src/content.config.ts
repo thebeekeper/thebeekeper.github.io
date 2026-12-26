@@ -1,6 +1,8 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { parseWhen } from './lib/dates';
+import { FIELDS, FIELD_KEYS } from './lib/site';
 
 const field = z.enum(['pc', 'pw', 'em', 'dg', 'rf', 'rb', 'sw']);
 
@@ -28,4 +30,29 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { projects };
+// timeline.yaml. Strict, with plain messages, because it is edited by hand: a typo stops the build and the live site stays as it was.
+const names = FIELD_KEYS.map(k => FIELDS[k].n).join(', ');
+const read = <T,>(parse: (v: unknown) => T | null | undefined, hint: string) => z.any().transform((v, ctx) => parse(v) ?? (ctx.addIssue({ code: 'custom', message: hint }), z.NEVER));
+const date = read(parseWhen, 'Write the date like "24 Nov 2026", "Nov 2026" or "2026".');
+const list = <T extends z.ZodType>(item: T) => z.array(item).nullish().transform(v => v ?? []);
+const timeline = defineCollection({
+  loader: glob({ base: '.', pattern: 'timeline.yaml' }),
+  schema: z.strictObject({
+    milestones: list(z.strictObject({
+      date,
+      title: z.string(),
+      field: read(v => FIELD_KEYS.find(k => FIELDS[k].n.toLowerCase() === String(v).toLowerCase()), `Use one of: ${names}.`).optional(),
+      team: z.string().optional(),
+      project: z.string().optional(),
+    })),
+    roles: list(z.strictObject({
+      name: z.string(),
+      from: date.optional(),
+      to: read(v => String(v).toLowerCase() === 'now' ? 'now' as const : parseWhen(v), 'Write "now", or a date like "Nov 2026".').optional(),
+      about: z.string().optional(),
+      tags: list(z.string()),
+    })),
+  }),
+});
+
+export const collections = { projects, timeline };
