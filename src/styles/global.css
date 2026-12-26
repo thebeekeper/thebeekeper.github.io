@@ -22,7 +22,7 @@
   --sans: 'Archivo Variable', system-ui, sans-serif;
   --mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Mono', Menlo, monospace;
   --pad: clamp(16px, 4vw, 56px);
-  --sheet: 1180px;
+  --sheet: 1480px;
   --ease: cubic-bezier(.2, .8, .2, 1);
 }
 :root[data-theme=dark] { color-scheme: dark }

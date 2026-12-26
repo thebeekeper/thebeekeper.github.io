@@ -7,10 +7,10 @@ const { projects } = Astro.props;
 ---
 <p class="sr count" aria-live="polite"><span class="n">{projects.length}</span> projects, <span class="f">all fields</span></p>
 <ul class="list">
-  {projects.map(({ id, data: d }) => (
+  {projects.map(({ id, data: d }, i) => (
     <li data-fields={d.fields.join(' ')} style={`--c:var(--${d.fields[0]})`}>
       <a href={url(`/work/${id}/`)}>
-        <div class="tile" style={`view-transition-name:art-${id}`}><Art id={id} /><span class={d.status === 'In progress' ? 'st on' : 'st'}>{d.status}</span></div>
+        <div class="tile" style={`view-transition-name:art-${id}`}><Art id={id} sizes="(max-width: 680px) 92vw, 440px" eager={i < 3} /><span class={d.status === 'In progress' ? 'st on' : 'st'}>{d.status}</span></div>
         <h3>{d.title}</h3>
         <p>{d.summary}</p>
         <p class="fs">{d.fields.map(f => <span style={`--c:var(--${f})`}>{FIELDS[f].n}</span>)}</p>
@@ -21,10 +21,10 @@ const { projects } = Astro.props;
 <p class="empty" hidden>Nothing here yet. <button type="button" data-chip="all" aria-pressed="false">Show all projects</button></p>
 
 <style>
-  .list { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 32px 24px }
+  .list { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, max(300px, 30%)), 1fr)); gap: 32px 24px }
   li[hidden] { display: none }
   a { display: block; text-decoration: none }
-  .tile { position: relative; border: 1px solid var(--line); padding: 26px 18px 14px; background: radial-gradient(var(--dot) 1px, transparent 1.4px) 0 0 / 12px 12px; transition: border-color .15s }
+  .tile { position: relative; border: 1px solid var(--line); padding: 14px 4px 4px; overflow: hidden; background: radial-gradient(var(--dot) 1px, transparent 1.4px) 0 0 / 12px 12px; transition: border-color .15s }
   a:hover .tile { border-color: var(--ink) }
   .st { position: absolute; top: 0; right: 0; padding: 3px 9px; font-size: 12px; font-weight: 600; color: var(--mute); background: var(--bg); border: solid var(--line); border-width: 0 0 1px 1px }
   .st.on { color: var(--red) }

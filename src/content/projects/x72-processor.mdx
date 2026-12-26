@@ -5,11 +5,28 @@ fields: ["dg"]
 year: "2026"
 status: "Done"
 context: "ECE2072"
-summary: "A small processor in Verilog, running on an FPGA."
-specs: ["Verilog", "DE10-Lite", "Solo"]
+summary: "A 16-bit processor in Verilog, running on an FPGA."
+specs: ["16-bit", "Verilog", "DE10-Lite", "Solo"]
 why: "Course project: design, simulate and run a processor on real hardware."
 did:
   - "Wrote the datapath and control unit"
   - "Simulated every task before running it on the board"
-  - "Built it alone"
+  - "Wrote a dice game that runs from its ROM"
+  - "Linked two boards over my own UART"
+pictures:
+  - src: "../../assets/x72-processor/bez_datapath.png"
+    alt: "Datapath diagram of the x72 with the path of a branch instruction coloured by clock tick"
+    cap: "One branch instruction, tick by tick"
+    invert: true
+  - src: "../../assets/x72-processor/wave_mult.png"
+    alt: "Simulation waveform of a multiply: 6 and 7 on the bus, then 42 stored in R0"
+    cap: "Simulation: 6 × 7 = 42"
+    invert: true
+  - src: "../../assets/x72-processor/uart_frame.png"
+    alt: "Diagram of a UART frame with a sample point in the middle of each bit"
+    cap: "How the UART reads each bit"
+    invert: true
+repo: "https://github.com/thebeekeper/x72-processor"
 ---
+
+About 4,950 component checks and 25,000+ processor checks in simulation, all passing.

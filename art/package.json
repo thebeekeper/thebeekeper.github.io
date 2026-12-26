@@ -1,0 +1,9 @@
+{
+  "name": "site-art",
+  "private": true,
+  "type": "module",
+  "description": "3D models behind the project pictures. Only needed to re-render them; the site build does not use this folder.",
+  "dependencies": {
+    "three": "^0.188.0"
+  }
+}

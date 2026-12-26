@@ -12,8 +12,9 @@ npm test           # resistor band parser tests
 ## Where things live
 - `src/content/projects/*.mdx` — one file per project (all in the frontmatter: `summary`, `why`, `did`, and `broke` once you have it; anything in the body shows as Results).
 - `src/lib/site.ts` — fields, timeline lanes and events, links. **Placeholders:** `LINKS.cv`, `LINKS.email`, the RA lane.
-- `src/components/Art.astro` — the drawing for each project, by file name. A new project needs one here.
+- `src/assets/art/<project>.png` — the 3D picture for each project; every project needs one. The models are in `art/scenes/`: run `npm install` once in `art/`, then `node render.mjs <project>`, and copy the result from `art/out/`.
 - `src/scripts/terminal.ts` — terminal commands. `src/scripts/scope.ts` — the screen inside the chip.
+- `artefacts/<project>/` — raw photos, videos and files, on this computer only (ignored by git). Cleaned copies go in `src/assets/<project>/` (images) or `public/media/` (video), then get listed in the project's frontmatter.
 - `archive/v0.1.html` — the first draft, kept for reference and not published.
 
 Hyperion boards: photos or renders only. Never add schematics or design files.
