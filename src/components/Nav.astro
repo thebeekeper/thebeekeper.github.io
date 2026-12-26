@@ -1,7 +1,7 @@
 ---
 import { url } from '../lib/site';
 const here = Astro.url.pathname;
-const links = [['Projects', '/#projects'], ['Timeline', '/#timeline'], ['Demos', '/craft/'], ['Contact', '#contact']];
+const links = [['Projects', '/#projects'], ['Timeline', '/#timeline'], ['Contact', '#contact']];
 ---
 <header class="nav">
   <div class="wrap row">
@@ -11,7 +11,7 @@ const links = [['Projects', '/#projects'], ['Timeline', '/#timeline'], ['Demos',
     </a>
     <nav aria-label="Main">
       <ul>
-        {links.map(([t, h]) => <li><a href={h[0] === '#' ? h : url(h)} aria-current={url(h) === here ? 'page' : t === 'Projects' && here.includes('/work/') ? 'true' : undefined}>{t}</a></li>)}
+        {links.map(([t, h]) => <li><a href={h[0] === '#' ? h : url(h)} aria-current={t === 'Projects' && here.includes('/work/') ? 'true' : undefined}>{t}</a></li>)}
       </ul>
     </nav>
     <div class="tools">
